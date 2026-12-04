@@ -23,12 +23,15 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
 </head>
 <body>
 <style>
+
+.ver{text-align:center;margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mut)}
 h1{font-family:Unbounded,Verdana,sans-serif;font-weight:800;text-transform:uppercase;color:var(--navy);text-align:center;font-size:clamp(30px,7vw,52px);line-height:1.1;margin:8px 0 26px;letter-spacing:.01em}
 select{width:100%;min-height:52px;padding:0 14px;border:1px solid var(--sel);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;font-size:17px}
 select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .rule{border:0;border-top:1px solid var(--line);margin:12px -16px 22px}
 </style>
 <main class="wrap">
+  <p class="ver">Head of Food version · Not public yet</p>
   <h1>Nutritional Calculator</h1>
   <select id="cat" aria-label="Menu section">
     <option value="sig">Signature Poké Bowls</option>
