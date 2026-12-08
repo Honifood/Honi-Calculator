@@ -11,7 +11,7 @@ Nutritional calculator for the Honi Poke website: Signature Poké Bowls and Buil
 
 ```bash
 python3 src/batches.py   # prints the batch values used in data.js
-python3 -c "t=open('src/tpl.html').read();d=open('src/data.js').read();open('index.html','w').write(t.replace('/*DATA*/',d).replace('<title>Nutritional Calculator</title>','<title>Nutritional Calculator – Honi Poke</title>'))"
+python3 -c "t=open('src/tpl.html').read();d=open('src/data.js').read();open('index.html','w').write(t.replace('/*DATA*/',d))"
 ```
 
 ## How values are calculated

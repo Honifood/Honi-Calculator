@@ -12,7 +12,8 @@
    PICTURE: the live nutrition tiles block, protein tile in brand yellow
    COLOUR and TYPE: navy #1a428a, yellow #feed60, sage borders; wide heavy display face for the title, system UI body
    LAYOUT: single centred column like the live page, stacks naturally on phones */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--card:light-dark(#fff,#151c29);--ink:light-dark(#162b24,#e8ece9);--mut:light-dark(#5b6b63,#9fb0a6);--navy:light-dark(#1a428a,#8fb0ec);--navyInk:light-dark(#fff,#10151f);--yel:#feed60;--line:light-dark(#dce0dd,#2a3444);--sel:light-dark(#a9baac,#3a4658);--warn:light-dark(#9a3412,#fdba74)}
+:root{--bg:#fff;--card:#fff;--ink:#162b24;--mut:#5b6b63;--navy:#1a428a;--navyInk:#fff;--line:#dce0dd;--sel:#a9baac;--warn:#9a3412}
+@supports (color:light-dark(#000,#fff)){:root{color-scheme:light dark;--bg:light-dark(#fff,#10151f);--card:light-dark(#fff,#151c29);--ink:light-dark(#162b24,#e8ece9);--mut:light-dark(#5b6b63,#9fb0a6);--navy:light-dark(#1a428a,#8fb0ec);--navyInk:light-dark(#fff,#10151f);--yel:#feed60;--line:light-dark(#dce0dd,#2a3444);--sel:light-dark(#a9baac,#3a4658);--warn:light-dark(#9a3412,#fdba74)}}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
@@ -20,8 +21,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-app
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
+
 <style>
 
 .ver{text-align:center;margin:0 0 4px;font-size:13px;font-weight:600;letter-spacing:.02em;color:var(--mut)}
@@ -30,6 +30,57 @@ select{width:100%;min-height:52px;padding:0 14px;border:1px solid var(--sel);bor
 select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .rule{border:0;border-top:1px solid var(--line);margin:12px -16px 22px}
 </style>
+<style>
+.card{border:1px solid var(--line);border-radius:17px;padding:20px;background:var(--card);margin-bottom:22px}
+.lbl{font-weight:650;margin:0 0 8px}
+.pills{display:flex;gap:10px;margin:18px 0 6px}
+.pill{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--sel);background:transparent;color:var(--ink);font:inherit;font-weight:650;font-size:15px;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--navyInk)}
+.acc{border-top:1px solid var(--line)}
+.pills+.acc,.hint+.acc{border-top:0}
+.acc>button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;background:none;border:0;color:var(--ink);font:inherit;font-weight:650;font-size:17px;cursor:pointer;padding:0}
+.acc>button svg{transition:transform .2s}
+.acc>button[aria-expanded=true] svg{transform:rotate(180deg)}
+.body{padding:0 0 14px}
+.hint{color:var(--mut);font-size:14px;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 14px}
+.opts label{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}
+.opts input{width:20px;height:20px;accent-color:#1a428a;flex:none}
+.opts small{color:var(--mut);margin-left:auto;white-space:nowrap}
+.opts label.off{opacity:.45;cursor:not-allowed}
+.scoop{margin:8px 0 12px}
+fieldset.plain{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ctr{display:flex;align-items:center;gap:10px;margin-top:8px}
+.ctr button{width:44px;height:44px;border-radius:10px;border:1px solid var(--sel);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<style>
+.sum h2{font-size:28px;letter-spacing:-.02em;margin:0 0 12px;line-height:1.15}
+.tiles{display:grid;grid-template-columns:minmax(0,1.05fr) repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:7px}
+.t{border:1px solid var(--line);border-radius:9px;padding:9px 6px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.t span{font-size:15px}
+.t b{font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.t.p{grid-row:span 2;background:var(--yel);border-color:var(--yel);color:#162b24}
+.t.p b{font-size:24px}
+.t small{color:var(--mut);font-size:13px;white-space:nowrap}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.t.p{grid-row:auto;grid-column:1/-1}.t span{font-size:13px;overflow-wrap:anywhere}.t b{font-size:15px}}
+@media(max-width:360px){.t b{font-size:13px}}
+.msg{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#fff7e6,#2a2113);color:var(--warn);font-size:14px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.foot{color:var(--mut);font-size:13px;margin:14px 0 0}
+.contact{text-align:center;font-size:15px}
+.contact a{color:var(--navy)}
+</style>
+<style>
+details.int{margin-top:30px;border-top:1px dashed var(--line);padding-top:12px;font-size:14px}
+details.int summary{cursor:pointer;color:var(--mut);min-height:32px}
+.scroll{overflow-x:auto}
+.st{display:inline-block;font-size:12px;padding:0 7px;border:1px solid currentColor;border-radius:999px;white-space:nowrap}
+.st.S,.st.C{color:light-dark(#2f6b4a,#7cc49a)}.st.R{color:var(--mut)}.st.V{color:light-dark(#a86a00,#f0b54a)}.st.P{color:light-dark(#b3261e,#ff8b80)}
+</style>
+</head>
+<body>
 <main class="wrap">
   <p class="ver">Head of Food version</p>
   <h1>Nutritional Calculator</h1>
@@ -43,58 +94,12 @@ select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid 
   </select>
   <hr class="rule">
 
-<style>
-.card{border:1px solid var(--line);border-radius:17px;padding:20px;background:var(--card);margin-bottom:22px}
-.lbl{font-weight:650;margin:0 0 8px}
-.pills{display:flex;gap:10px;margin:18px 0 6px}
-.pill{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--sel);background:transparent;color:var(--ink);font:inherit;font-weight:650;font-size:15px;cursor:pointer}
-.pill[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--navyInk)}
-.acc{border-top:1px solid var(--line)}
-.acc:first-of-type{border-top:0}
-.acc>button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:56px;background:none;border:0;color:var(--ink);font:inherit;font-weight:650;font-size:17px;cursor:pointer;padding:0}
-.acc>button svg{transition:transform .2s}
-.acc>button[aria-expanded=true] svg{transform:rotate(180deg)}
-.body{padding:0 0 14px}
-.hint{color:var(--mut);font-size:14px;margin:0 0 10px}
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 14px}
-.opts label{display:flex;gap:10px;align-items:center;min-height:36px;cursor:pointer}
-.opts input{width:20px;height:20px;accent-color:#1a428a;flex:none}
-.opts small{color:var(--mut);margin-left:auto;white-space:nowrap}
-.opts label.off{opacity:.45;cursor:not-allowed}
-.scoop{margin:8px 0 12px}
-.ctr{display:flex;align-items:center;gap:10px;margin-top:8px}
-.ctr button{width:44px;height:44px;border-radius:10px;border:1px solid var(--sel);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
-</style>
   <section class="card" id="controls"></section>
 
-<style>
-.sum h2{font-size:28px;letter-spacing:-.02em;margin:0 0 12px;line-height:1.15}
-.tiles{display:grid;grid-template-columns:minmax(0,1.05fr) repeat(3,minmax(0,1fr));grid-template-rows:auto auto;gap:7px}
-.t{border:1px solid var(--line);border-radius:9px;padding:9px 6px;text-align:center;display:flex;flex-direction:column;justify-content:center}
-.t span{font-size:15px}
-.t b{font-size:17px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.t.p{grid-row:span 2;background:var(--yel);border-color:var(--yel);color:#162b24}
-.t.p b{font-size:24px}
-.t small{color:var(--mut);font-size:13px;white-space:nowrap}
-@media(max-width:520px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.t.p{grid-row:auto;grid-column:1/-1}}
-.msg{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#fff7e6,#2a2113);color:var(--warn);font-size:14px}
-table{border-collapse:collapse;width:100%;font-size:15px}
-td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:left}
-td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.foot{color:var(--mut);font-size:13px;margin:14px 0 0}
-.contact{text-align:center;font-size:15px}
-.contact a{color:var(--navy)}
-</style>
-  <section class="card sum" id="result" aria-live="polite"></section>
+  <section class="card sum" id="result"></section>
+  <p id="live" class="sr" aria-live="polite"></p>
   <p class="contact">Head of Food version</p>
 
-<style>
-details.int{margin-top:30px;border-top:1px dashed var(--line);padding-top:12px;font-size:14px}
-details.int summary{cursor:pointer;color:var(--mut);min-height:32px}
-.scroll{overflow-x:auto}
-.st{display:inline-block;font-size:12px;padding:0 7px;border:1px solid currentColor;border-radius:999px;white-space:nowrap}
-.st.S,.st.C{color:light-dark(#2f6b4a,#7cc49a)}.st.R{color:var(--mut)}.st.V{color:light-dark(#a86a00,#f0b54a)}.st.P{color:light-dark(#b3261e,#ff8b80)}
-</style>
   <details class="int"><summary>Internal: data sources and checks (remove before publishing)</summary><div id="data"></div></details>
 </main>
 
@@ -119,7 +124,7 @@ const I={
  spring:{n:'Spring onion',st:'S',v:[151,35,0,0,8.5,8.5,.9,.03],src:'Worldwide Catering spring onions'},
  pcuc:{n:'Pickled cucumber',st:'C',v:[61.996, 14.505, 0.549, 0.001, 1.269, 1.207, 0.924, 1.496],src:'Fourth batch HP BATCH SUNOMONO CUCUMBERS = 3 kg sliced cucumber + 300 g sunomono dressing (ginger juice, rice vinegar, 350 g salt). Calculated on ingredients in; the drained liquid is not deducted'},
  avocado:{n:'Smashed avocado',st:'C',v:[866.38, 206.677, 18.426, 3.072, 8.376, 0.079, 1.894, 0.881],src:'Fourth batch HP BATCH AVOCADO = 1 kg chunky avocado pulp + 100 g Hass + 36 g lemon juice + 10 g salt'},
- conion:{n:'Crispy onion',st:'S',v:[2450,590,44,21,40,9,6,1.2],src:'Crispy fried onions (Leathams ONI106 / Tazaki F7003 — same values)'},
+ conion:{n:'Crispy onion',st:'S',v:[2450,590,44,21,40,9,6,1.2],src:'Crispy fried onions — Leathams ONI106 values (the Tazaki F7003 sheet has kJ/kcal and sat/fibre transposed)'},
  sesame:{n:'Sesame seeds',st:'S',v:[2190,528,41,6.9,18,2.4,22,.07],src:'Fourth batch HP BATCH SESAME SEED MIX (black + white Yutaka). 3 shakes = 2 g (Fourth bowl recipe)'},
  chilli:{n:'Red chilli',st:'S',v:[109,26,.3,0,4.2,4.2,1.8,.03],src:'Worldwide Catering red chillies'},
  seaweed:{n:'Seaweed salad',st:'S',v:[335,80,2,0,11,10,1,2.2],src:'Fourth: SEAWEED HIYASHI WAKAME KAISO = True World HIYA100 (carbohydrate shown without its 6 g fibre)'},
@@ -148,7 +153,7 @@ const I={
  misosauce:{n:'Sweet miso sauce',st:'C',v:[887.77, 210.817, 4.692, 0.617, 36.014, 32.324, 4.634, 5.728],src:'Fourth batch HP BATCH SWEET MISO SAUCE = Hikari miso 1 kg, sugar 875 g, vinegar 600 g, soy 500 g, sesame oil 90 g. Miso salmon batch = 1 salmon portion + 60 g of this sauce'},
  karaage:{n:'Chicken karaage',st:'V',v:[952.273, 227.273, 8.523, 5.114, 16.477, 0.0, 20.0, 1.511],src:'Fourth batch HP BATCH CHICKEN KARAAGE = 1 kg karaage → 0.88 kg cooked. Values: True World KARAAGE1 ÷ 0.88 — confirm supplier (Yutaka YK70708 is also on file). Frying oil not measured'},
  katsu:{n:'Chicken katsu',st:'S',v:[972,232,12.5,5.49,14,.5,15,.85],src:'Fourth: Cooked chicken katsu = Tazaki Q0274 HS cooked chicken katsu 100 g piece'},
- pumpkin:{n:'Pumpkin croquette',st:'S',v:[584,138,.5,.1,27,6.2,4.59,.39],src:'Tazaki YK70709 Yutaka pumpkin croquette, 60 g each. Values as supplied (frozen); oil taken up in frying not included'},
+ pumpkin:{n:'Pumpkin croquette',st:'S',v:[584,138,.5,.1,27.2,6.2,4.59,.39],src:'Tazaki YK70709 Yutaka pumpkin croquette, 60 g each. Values as supplied (frozen); oil taken up in frying not included'},
  misosalmon:{n:'Miso salmon',st:'S',v:[932,224,16,3,0,0,20,.1],src:'Fourth: FRESH SALMON KIRIMI portion = True World HDSKIRIMI, 140 g ± 10 g per portion'},
  noodles:{n:'Yakisoba noodles',st:'S',v:[704,168,1.7,.3,30.7,1.8,3.1,1.8],src:'Tazaki H1096A Miyakoichi yakisoba noodles, 160 g pack'},
  paitan:{n:'Paitan broth',st:'C',v:[99.364, 23.835, 1.474, 0.126, 1.451, 0.534, 1.12, 1.838],src:'Fourth batch HP BATCH PAITAN STOCK = 1 kg Somi paitan soup (Tazaki C1036) + 8.5 kg water + 500 g GF soy → 9.5 kg'},
@@ -175,7 +180,7 @@ const I={
  panko:{n:'Panko',st:'S',v:[1510,361,.7,.31,82,0,6.8,.001],src:'Tazaki J4100 Ueman GF rice panko'},
  eel:{n:'Eel',st:'S',v:[1073,257,16,4,11,9.7,18,1.8],src:'Fourth: sliced eel unagi 20 pcs = Tazaki Q2707 sliced grilled eel, 8 g per slice'},
  eelsauce:{n:'Eel sauce',st:'S',v:[693,163,0,0,37.8,29.4,2.9,5],src:'Tazaki C0408 Bansankan unagi no tare'},
- ebi:{n:'Boiled prawn',st:'S',v:[544,180,1.2,.7,21.6,2,8.1,.98],src:'Fourth: SUSHI EBI 5L 30 pcs = True World SU5L200, ≈6.7 g each (200 g / 30). Spec values confirmed by Head of Food'},
+ ebi:{n:'Boiled prawn',st:'S',v:[544,180,1.2,.7,21.6,2,8.1,.98],src:'Fourth: SUSHI EBI 5L 30 pcs = True World SU5L200, 240 g / 30 = 8 g each. Spec values confirmed by Head of Food (note: the spec states 180 kcal but 544 kJ ≈ 130 kcal)'},
  ebifry:{n:'Crispy prawn',st:'V',v:[557,133,1.23,.32,22.5,2.49,8,.7],src:'Fourth: Ebi tempura = Tazaki Q0133 ebi fry, 30 g each. Frying oil not included'},
  kewpie:{n:'Kewpie mayo',st:'S',v:[2778,664,72.2,8.5,.6,.3,2.4,1.7],src:'Tazaki F0645 Kewpie'},
  yuzukosho:{n:'Yuzu kosho',st:'S',v:[201,48,.9,.02,7.4,2.4,2.5,20.8],src:'Tazaki F0199 yuzu kosho'},
@@ -257,7 +262,7 @@ const PIECE={
  aburi3:[['sushi',20],['salmon',10],['yuzukosho',3]],
  eelE:[['sushi',20],['eel',8],['sushinori',.36],['eelsauce',2],['sesame',.5]],
  eelN:[['sushi',20],['eel',8]],
- prawn:[['sushi',20],['ebi',6.7]],
+ prawn:[['sushi',20],['ebi',8]],
  gunkan:[['sushinori',.36],['sushi',20],['spicysalmon',30]]};
 const SETS=[
  ['Cali Eel Set',[['caliE',4,'California rolls'],['avomaki',4,'avocado maki'],['eelE',2,'eel nigiri']]],
@@ -314,11 +319,11 @@ function calc(L){const t=[0,0,0,0,0,0,0,0];let w=0;const miss=[],est=[],rows=[];
  return {t,w,miss,est,rows}}
 
 /* ---------- format (UK labelling) ---------- */
-const f1=x=>x<.05?'0':x<10?x.toFixed(1):Math.round(x)+'';
-const fs=x=>x<.005?'0':x<1?x.toFixed(2):x.toFixed(1);
+const f1=x=>{const r=Math.round(x*10)/10;return r<.05?'0':r<10?r.toFixed(1):Math.round(x)+''};
+const fs=x=>{const r=Math.round(x*100)/100;return r<.005?'0':r<1?r.toFixed(2):x.toFixed(1)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const chev='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const acc=(id,title,body)=>`<div class="acc"><button type="button" data-acc="${id}" aria-expanded="${S.open[id]}">${title}${chev}</button><div class="body" ${S.open[id]?'':'hidden'}>${body}</div></div>`;
+const acc=(id,title,body)=>`<div class="acc"><button type="button" data-acc="${id}" aria-expanded="${S.open[id]}" aria-controls="p-${id}" id="b-${id}">${title}${chev}</button><div class="body" id="p-${id}" role="region" aria-labelledby="b-${id}" ${S.open[id]?'':'hidden'}>${body}</div></div>`;
 const cb=(grp,k,label,on,sub,off)=>`<label class="${off?'off':''}"><input type="checkbox" data-grp="${grp}" value="${k}" ${on?'checked':''} ${off?'disabled':''}> ${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</label>`;
 const pills=z=>`<div class="pills"><button type="button" class="pill" data-z="0" aria-pressed="${z===0}">Regular</button><button type="button" class="pill" data-z="1" aria-pressed="${z===1}">Large</button></div>`;
 function basesBody(st,z,fixed){if(fixed)return `<p class="hint">This bowl is always served on sushi rice (${[200,300][z]} g) with tortilla chips.</p>${cb('dress','dress','Rice dressing',st.dress,'25 g')}`;
@@ -337,10 +342,11 @@ function othControls(c){const st=S.oth[S.cat],O=OTHER[S.cat],d=O.dishes[st.i];
  if(d.desc)h+=`<p class="hint" style="margin-top:10px">${esc(d.desc)}</p>`;
  if(S.cat==='warm')h+='<p class="hint" style="margin-top:10px">Warm bowls come in one size.</p>';
  if(d.fixedBase)h+=acc('bases','Bases',`<p class="hint">Served on ${BN[d.fixedBase[0]].toLowerCase()} (${d.fixedBase[1]} g).</p>`);
- else if(d.base){const full=st.bases.length>=2;h+=acc('bases','Bases',`<p class="hint">Choose one or two bases. Two bases are served 50/50.</p><div class="opts">${Object.keys(WB).map(k=>cb('obase',k,BN[k],st.bases.includes(k),(st.bases.length===2&&st.bases.includes(k)?WB[k]/2:WB[k])+' g',full&&!st.bases.includes(k))).join('')}</div>`)}
- (d.g||[]).forEach(([lab,items],gi)=>{const id='o'+gi;if(!(id in S.open))S.open[id]=false;h+=acc(id,lab,`<div class="opts">${items.map(([k,q],ii)=>cb('oitem',gi+':'+ii,I[k].n,!st.off.has(gi+':'+ii),qtxt(q))).join('')}</div>`)});
+ else if(d.base){h+=acc('bases','Bases',`<p class="hint">Choose one base.</p><fieldset class="plain"><legend class="sr">Base</legend><div class="opts">${Object.keys(WB).map(k=>`<label><input type="radio" name="obase" value="${k}" ${st.bases[0]===k?'checked':''}> ${esc(BN[k])}<small>${WB[k]} g</small></label>`).join('')}</div></fieldset>`)}
+ (d.g||[]).forEach(([lab,items],gi)=>{const id=S.cat+gi;if(!(id in S.open))S.open[id]=false;h+=acc(id,lab,`<div class="opts">${items.map(([k,q],ii)=>cb('oitem',gi+':'+ii,I[k].n,!st.off.has(gi+':'+ii),qtxt(q))).join('')}</div>`)});
  c.innerHTML=h;
  document.getElementById('odish').onchange=e=>{st.i=+e.target.value;st.off=new Set();st.bases=['sushi'];draw()};
+ c.querySelectorAll('input[name=obase]').forEach(e=>e.onchange=()=>{st.bases=[e.value];draw()});
 }
 function renderControls(){const c=document.getElementById('controls');
  if(OTHER[S.cat]){othControls(c)}else if(S.cat==='sig'){const s=S.sig,d=SIG[s.i],z=s.z;
@@ -361,7 +367,7 @@ function renderControls(){const c=document.getElementById('controls');
   ${acc('prot','Extra Protein',`<p class="hint">Each extra scoop is the same size as a protein scoop.</p><select id="xk" aria-label="Extra protein">${PROT.map(k=>`<option value="${k}" ${b.extraP===k?'selected':''}>${esc(I[k].n)}</option>`).join('')}</select><div class="ctr"><button type="button" id="xm" aria-label="Remove extra scoop">−</button><b>${b.extra}</b> extra scoop${b.extra===1?'':'s'}<button type="button" id="xp" aria-label="Add extra scoop">+</button></div>`)}
   ${acc('top','Toppings',`<div class="opts">${TOP.map(([k,p])=>cb('top',k,I[k].n,b.top.has(k),qtxt(p))).join('')}</div>`)}
   ${acc('crunch','Crunchies',`<div class="opts">${CRUNCH.map(([k,p])=>cb('crunch',k,I[k].n,b.crunch.has(k),qtxt(p))).join('')}</div>`)}
-  ${acc('sauce','Sauces',`<div class="opts">${['',...SAUCES].map(k=>`<label><input type="radio" name="sauce" value="${k}" ${b.sauce===k?'checked':''}> ${k?esc(I[k].n):'No sauce'}<small>${k?(z?60:30)+' g':''}</small></label>`).join('')}</div>`)}`;
+  ${acc('sauce','Sauces',`<fieldset class="plain"><legend class="sr">Sauce</legend><div class="opts">${['',...SAUCES].map(k=>`<label><input type="radio" name="sauce" value="${k}" ${b.sauce===k?'checked':''}> ${k?esc(I[k].n):'No sauce'}<small>${k?(z?60:30)+' g':''}</small></label>`).join('')}</div></fieldset>`)}`;
   document.querySelectorAll('[data-scoop]').forEach(e=>e.onchange=()=>{b.p[+e.dataset.scoop]=e.value;draw()});
   document.getElementById('xk').onchange=e=>{b.extraP=e.target.value;draw()};
   document.getElementById('xm').onclick=()=>{b.extra=Math.max(0,b.extra-1);draw()};
@@ -396,7 +402,8 @@ function renderResult(){const oth=!!OTHER[S.cat],isSig=S.cat==='sig',st=oth?S.ot
  <div class="acc" style="margin-top:12px;border-top:1px solid var(--line)"><button type="button" data-acc="ing" aria-expanded="${S.open.ing}">Ingredients & portions${chev}</button><div class="body" ${S.open.ing?'':'hidden'}>
  <table><thead><tr><th>Ingredient</th><th class="n">Portion</th><th class="n">kcal</th></tr></thead><tbody>${R.rows.map(r=>`<tr><td>${esc(r.it.n)}</td><td class="n">${esc(qtxt(r.p))}</td><td class="n">${r.v?Math.round(r.v[1]):'—'}</td></tr>`).join('')}
  <tr><td><b>Total</b></td><td class="n"><b>${Math.round(R.w)} g</b></td><td class="n"><b>${Math.round(t[1])}</b></td></tr></tbody></table></div></div>
- <p class="foot">Values per portion, calculated from our recipes and our suppliers' specifications. Portions are prepared by hand, so values may vary slightly. For allergens, please see our allergen information or ask in store.</p>`;
+ <p class="foot">Values per portion, calculated from our recipes and our suppliers' specifications, using standard reference values where no specification is available. Portions are prepared by hand, so values may vary slightly. For allergens, please see our allergen information or ask in store.</p>`;
+ document.getElementById('live').textContent=`${title}: ${Math.round(t[1])} kcal, protein ${f1(t[6])} g, fat ${f1(t[2])} g, salt ${fs(t[7])} g`;
  document.querySelector('#result [data-acc]').onclick=()=>{S.open.ing=!S.open.ing;draw()};
  return R}
 
@@ -404,7 +411,8 @@ function renderData(){const ST={S:'Supplier spec',C:'Fourth recipe',R:'Generic r
  const ks=Object.keys(I).filter(k=>!I[k].hide);
  document.getElementById('data').innerHTML=`<p>Per 100 g. Energy is the sum of each ingredient's declared energy, with no correction factor. Batch recipes are calculated on ingredient weights in; drained pickling liquid is not deducted.</p><div class="scroll"><table><thead><tr><th>Ingredient</th><th>Data</th><th class="n">kcal</th><th class="n">Fat</th><th class="n">Sat</th><th class="n">Carb</th><th class="n">Sug</th><th class="n">Prot</th><th class="n">Salt</th><th>Source</th></tr></thead><tbody>${ks.map(k=>{const it=I[k],v=it.v;return `<tr><td>${esc(it.n)}</td><td><span class="st ${it.st}">${ST[it.st]}</span></td>${v?[1,2,3,4,5,6].map(i=>`<td class="n">${i===1?Math.round(v[i]):f1(v[i])}</td>`).join('')+`<td class="n">${fs(v[7])}</td>`:'<td class="n" colspan="7">—</td>'}<td style="font-size:13px">${esc(it.src)}</td></tr>`}).join('')}</tbody></table></div>`}
 
-function draw(){renderControls();return renderResult()}
+function focusKey(e){if(!e||e===document.body)return null;if(e.id&&e.id!=='cat')return '#'+CSS.escape(e.id);for(const a of ['data-acc','data-z','data-scoop']){if(e.hasAttribute(a))return `[${a}="${e.getAttribute(a)}"]`}if(e.type==='checkbox')return `input[data-grp="${e.dataset.grp}"][value="${e.value}"]`;if(e.type==='radio')return `input[name="${e.name}"][value="${e.value}"]`;return null}
+function draw(){const k=focusKey(document.activeElement);renderControls();const R=renderResult();if(k){const n=document.querySelector(k);if(n)n.focus({preventScroll:true})}return R}
 document.getElementById('cat').onchange=e=>{S.cat=e.target.value;draw()};
 renderData();draw();
 window.__HP={I,SIG,S,calc,sigLines,byoLines,othLines,OTHER,loadSig,draw};
