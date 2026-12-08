@@ -1,0 +1,61 @@
+id,description,weight_g,label_energy_kj,label_energy_kcal,label_fat,label_saturates,label_carbohydrate,label_sugars,label_protein,label_salt,exact_energy_kj,exact_energy_kcal,exact_fat,exact_saturates,exact_carbohydrate,exact_sugars,exact_protein,exact_salt
+SIG-1-R,Signature Honi Salmon – Regular – default recipe,506,3337,793,27,5.3,109,24,26,6.6,3337.278,792.622,27.075,5.287,108.729,24.154,25.558,6.556
+SIG-1-L,Signature Honi Salmon – Large – default recipe,729,4932,1172,40,8.1,159,35,40,9.9,4931.516,1171.713,39.922,8.108,158.921,34.579,39.504,9.942
+SIG-2-R,Signature Ahi Tuna – Regular – default recipe,448,2863,678,20,3.8,98,17,25,6.7,2862.669,678.444,19.529,3.803,98.443,16.591,25.143,6.724
+SIG-2-L,Signature Ahi Tuna – Large – default recipe,672.5,4331,1027,29,5.9,148,26,39,10.0,4331.332,1026.932,29.199,5.947,148.18,26.09,39.256,10.005
+SIG-3-R,Signature Sriracha Mayo Salmon – Regular – default recipe,445,3013,715,23,2.9,104,25,21,5.6,3013.26,714.913,22.528,2.927,104.037,25.463,20.659,5.641
+SIG-3-L,Signature Sriracha Mayo Salmon – Large – default recipe,612,4485,1064,38,4.8,147,31,30,7.5,4484.749,1064.2,38.03,4.771,146.962,31.473,30.143,7.488
+SIG-4-R,Signature Avocado & Mango – Regular – default recipe,442,2769,656,17,2.4,109,26,14,6.3,2769.229,656.051,16.611,2.357,109.2,25.806,13.634,6.32
+SIG-4-L,Signature Avocado & Mango – Large – default recipe,675.5,4410,1046,32,4.5,162,36,22,9.8,4409.742,1045.547,31.794,4.53,161.665,36.137,22.486,9.756
+SIG-5-R,Signature Tofu Teriyaki – Regular – default recipe,457,2477,585,6.8,1.0,109,29,20,6.1,2477.112,585.353,6.841,1.019,108.68,29.186,19.637,6.085
+SIG-5-L,Signature Tofu Teriyaki – Large – default recipe,675.5,3755,887,11,1.6,162,44,31,9.2,3754.709,887.25,10.923,1.584,162.241,44.445,31.057,9.217
+SIG-6-R,Signature Teriyaki Chicken – Regular – default recipe,395,2371,560,4.7,0.9,99,23,29,5.5,2370.534,559.631,4.695,0.898,98.988,22.599,28.752,5.525
+SIG-6-L,Signature Teriyaki Chicken – Large – default recipe,612,3692,872,7.7,1.4,153,38,45,8.4,3692.097,871.637,7.703,1.403,152.903,38.084,44.9,8.38
+SIG-7-R,Signature Swicy Prawns – Regular – default recipe,517.3,3412,809,27,3.3,121,26,19,7.0,3411.919,808.984,27.302,3.315,121.22,26.333,18.594,6.985
+SIG-7-L,Signature Swicy Prawns – Large – default recipe,697.3,4764,1129,39,4.4,166,34,27,9.6,4764.255,1129.485,39.171,4.431,166.129,33.725,26.933,9.601
+WARM-1,Bowl Chicken Katsu – default,634,4123,977,28,14,151,17,28,7.4,4122.561,977.152,28.232,13.826,150.956,17.21,27.538,7.393
+WARM-2,Bowl Gochujang Chicken – default,665.5,4519,1071,21,8.3,169,32,47,8.1,4518.552,1071.319,20.58,8.279,169.054,31.734,46.731,8.061
+WARM-3,Bowl Miso Salmon – default,652,4660,1107,33,5.5,151,36,49,7.3,4660.374,1106.662,32.639,5.548,150.533,35.795,48.714,7.266
+WARM-4,Bowl Pumpkin Katsu – default,654,3851,911,16,8.5,170,24,18,7.0,3851.361,910.752,16.331,8.456,169.596,24.15,18.046,7.011
+RAMEN-1,Ramen Paitan Chicken – default,764,2164,517,14,2.3,61,8.8,30,12.2,2163.621,516.506,13.654,2.291,60.651,8.777,30.134,12.201
+RAMEN-2,Ramen Shoyu Paitan Beef – default,794,3217,769,41,13,66,12,26,13.6,3216.655,769.295,40.766,12.683,66.426,12.47,25.779,13.633
+RAMEN-3,Ramen Shoyu Miso Tofu – default,810,2370,567,16,2.4,71,15,25,11.1,2370.447,566.744,16.317,2.405,70.65,15.268,25.184,11.129
+RAMEN-4,Ramen Gochujang Prawns – default,786.5,2313,553,14,2.1,68,14,32,14.0,2313.16,552.638,13.5,2.112,68.135,14.205,31.797,13.954
+RAMEN-5,Ramen Paitan Ramen Chicken Gyoza – default,784,2350,561,15,2.2,78,10,21,12.6,2349.621,560.906,14.814,2.171,77.531,10.057,20.834,12.625
+SIDES-1,Side Karaage Gochujang – default,170,1311,313,9.7,5.3,33,15,21,3.8,1310.916,312.928,9.736,5.256,33.392,15.187,20.734,3.766
+SIDES-2,Side Chicken Katsu – default,160,1250,299,17,8.3,20,2.6,16,1.8,1250.284,298.519,16.997,8.268,19.717,2.568,15.79,1.768
+SIDES-3,Side Pumpkin Croquette – default,180,979,232,5.1,2.9,38,9.5,6.3,1.4,979.084,232.119,5.097,2.898,38.357,9.508,6.298,1.386
+SIDES-4,Side Crab Salad – default,120,926,221,14,1.2,17,5.0,8.5,2.8,926.256,220.603,13.565,1.178,16.649,4.966,8.525,2.778
+SIDES-5,Side Smashed Avocado – default,101,867,207,18,3.1,8.4,0.1,1.9,0.88,867.47,206.937,18.429,3.072,8.418,0.121,1.912,0.881
+SIDES-6,Side Japanese Pickled Salad – default,122,443,106,6.7,0.8,7.5,6.7,2.1,0.71,442.678,106.477,6.735,0.776,7.51,6.654,2.083,0.711
+SIDES-7,Side Seaweed Salad – default,122,346,83,2.5,0.2,9.6,8.2,2.0,2.6,346.2,82.8,2.484,0.154,9.58,8.244,2.024,2.605
+SIDES-8,Side Edamame – default,121,629,150,3.0,0.5,16,2.2,14,2.2,628.8,150,3,0.48,15.6,2.16,14.4,2.2
+SIDES-9,Side Pickled Ginger – default,80,114,27,0,0,5.4,0,0.7,1.2,114.4,27.2,0,0,5.36,0,0.72,1.216
+SIDES-10,Side Chicken Gyoza – default,115,669,159,2.9,0.3,25,5.1,7.4,1.4,668.547,158.862,2.856,0.307,24.646,5.059,7.439,1.351
+SIDES-11,Side Ebi Gyoza – default,137,1061,253,11,1.8,24,3.4,13,0.50,1061.4,252.81,11.195,1.763,24.335,3.398,13.28,0.504
+SIDES-12,Side Chicken Teriyaki Skewer – default,292,2089,494,5.6,1.6,86,30,24,5.6,2089.381,494.081,5.606,1.566,85.936,29.867,24.165,5.609
+SIDES-13,Side Plain Sushi Rice – default,300,2202,518,0.5,0.1,118,8.5,9.2,3.4,2202.033,518.343,0.546,0.135,117.978,8.535,9.153,3.387
+SIDES-14,Side Tsukune Teriyaki Skewer – default,292,2258,535,13,4.1,82,26,21,5.5,2258.181,534.881,12.966,4.126,82.256,26.187,21.205,5.545
+SUSHI-1,Sushi item Cali Eel Set – default,192.28,1597,378,10,1.8,61,7.9,10,2.4,1596.835,377.965,10.112,1.782,60.898,7.948,10.06,2.436
+SUSHI-2,Sushi item Cali Nigiri Set – default,181.08,1443,342,8.9,1.9,50,5.9,15,3.1,1442.575,342.11,8.923,1.918,50.366,5.888,14.566,3.07
+SUSHI-3,Sushi item Cali Prawn Set – default,197.67,1503,364,7.3,1.2,63,7.3,9.0,2.6,1502.965,363.503,7.338,1.183,62.62,7.292,8.961,2.59
+SUSHI-4,Sushi item Crispy Prawn Set – default,222.33,1757,428,7.4,1.3,75,7.3,11,2.4,1756.968,428.025,7.393,1.307,75.059,7.319,11.408,2.361
+SUSHI-5,Sushi item Nigiri Mix Set – default,189,1458,346,9.9,1.9,48,3.6,16,3.3,1458.103,346.057,9.899,1.856,47.857,3.63,15.886,3.287
+SUSHI-6,Sushi item Salmon Festival – default,271.67,2233,530,13,2.5,77,9.2,24,3.0,2232.832,529.824,13.473,2.519,77.391,9.191,23.713,3.027
+SUSHI-7,Sushi item Salmon Light – default,141.11,1169,277,6.8,1.3,41,5.4,12,1.7,1168.552,277.274,6.8,1.267,41.107,5.369,12.328,1.703
+SUSHI-8,Sushi item Salmon Set – default,216.53,1776,421,12,2.2,61,6.7,17,2.2,1775.691,421.281,11.848,2.166,60.629,6.697,17.181,2.248
+SUSHI-9,Sushi item Spicy Salmon Set – default,308.5,2697,641,21,3.5,85,8.4,27,2.9,2696.905,640.526,20.548,3.48,85.236,8.396,27.415,2.941
+CUS-1,Honi Salmon Regular on brown rice,506,3517,840,29,5.2,119,25,28,7.0,3516.924,840.4,28.747,5.197,119.131,24.956,27.504,6.966
+CUS-2,Honi Salmon Large + added tuna (signature portion 90 g),819,5308,1261,41,8.4,161,36,57,10.9,5308.379,1260.799,41.209,8.387,160.684,35.843,56.812,10.871
+CUS-3,Ahi Tuna Regular without avocado and without sauce,373,2216,524,6.8,1.9,90,13,23,4.9,2216.272,523.769,6.762,1.884,90.382,12.813,23.382,4.862
+CUS-4,"Avocado & Mango Large, 50/50 quinoa + veg slaw, rice dressing off",555.5,2955,703,36,4.7,71,29,20,5.9,2955.179,702.967,35.813,4.683,70.548,29.377,20.376,5.889
+CUS-5,Teriyaki Chicken Regular on mixed leaves (no rice dressing because no rice base),210,850,202,4.5,0.8,17,14,23,2.0,849.862,201.535,4.466,0.848,16.834,14.114,22.736,2.0
+CUS-6,Honi Salmon Regular + added prawns (6 pcs) + masago topping,556,3597,855,29,5.5,113,28,33,7.5,3597.156,854.814,28.667,5.545,113.019,27.558,33.155,7.53
+BYO-1,"BYO Regular: sushi rice, salmon + tuna, edamame, avocado, sesame, sesame soy",422,3011,715,23,3.6,96,15,28,5.8,3011.49,714.627,22.864,3.559,96.403,15.433,28.286,5.773
+BYO-2,"BYO Large: 50/50 sushi rice + leaves, salmon + prawns + crab, 1 extra salmon scoop, mango, pickled cucumber, furikake, crispy onion, wasabi mayo",518.3,3565,851,39,6.3,92,22,27,6.6,3565.068,851.321,38.62,6.299,92.323,21.52,27.29,6.61
+BYO-3,"BYO Regular: mixed leaves, 2 tofu scoops, no toppings, no sauce",100,284,68,3.4,0.6,1.5,1.0,7.7,0.46,284.4,68,3.4,0.58,1.46,1.02,7.7,0.46
+BYO-4,"BYO Regular: tortilla chips (no dressing: not a rice base), chicken + salmon, chilli, sweetcorn, chilli garlic",193.5,2257,539,28,3.6,53,9.3,20,3.2,2256.872,539.369,27.986,3.606,52.774,9.3,20.161,3.234
+BYO-5,"BYO Large: brown rice, 3 salmon scoops, teriyaki",475,3822,912,18,2.8,159,34,33,8.4,3821.916,912.494,18.151,2.78,159.431,33.644,32.574,8.378
+BYO-6,"BYO Regular: quinoa with rice dressing switched off, crab, seaweed, miso yuzu",300,1583,373,8.3,0.3,59,14,14,3.2,1582.663,373.204,8.347,0.348,59.007,14.232,14.101,3.217
+CUS-7,Warm Miso Salmon on quinoa (230 g),582,3781,899,36,5.4,88,31,53,3.9,3781.446,898.656,36.431,5.413,87.697,30.848,53.076,3.879
+CUS-8,Warm Chicken Katsu without its first topping,574,4008,950,27,14,149,15,27,6.8,4007.783,949.734,26.617,13.634,148.561,14.959,26.872,6.842

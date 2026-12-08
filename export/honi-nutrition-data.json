@@ -1,0 +1,3408 @@
+{
+ "meta": {
+  "name": "Honi Poke Nutritional Calculator – data",
+  "version": "2026-12-08 (commit f54105d)",
+  "owner": "Head of Food, Honi Poke",
+  "nutrient_order": [
+   "energy_kj",
+   "energy_kcal",
+   "fat",
+   "saturates",
+   "carbohydrate",
+   "sugars",
+   "protein",
+   "salt"
+  ],
+  "units": "energy in kJ and kcal, everything else in grams, all per 100 g",
+  "portion_format": "A portion is either a number (grams) or an object {count, unit, grams, portion_is_estimate}. Always calculate with grams; show count + unit to the customer.",
+  "status_codes": {
+   "S": "supplier specification",
+   "C": "calculated from Fourth batch recipe",
+   "R": "standard reference value (no specification on file)",
+   "V": "value to confirm (counted)",
+   "P": "missing (not counted)"
+  }
+ },
+ "rules": {
+  "calculation": "Per ingredient: grams × value per 100 g ÷ 100. Dish = sum of ingredients. Energy = sum of declared energy, no correction factor. Ingredients with status P are not counted and must be listed as missing.",
+  "same_ingredient_twice": "If the same ingredient appears more than once in a dish, add the grams together into one line.",
+  "label_rounding": {
+   "energy": "whole number",
+   "fat_saturates_carbohydrate_sugars_protein": "1 decimal place below 10 g, whole number from 10 g (round to 1 dp first, then decide)",
+   "salt": "2 decimal places below 1 g, 1 decimal place from 1 g (round to 2 dp first, then decide)",
+   "zero": "show 0 when the rounded value is 0"
+  },
+  "per_100g_column": "Only show per-100 g values when no ingredient in the dish is missing (status P)."
+ },
+ "ingredients": {
+  "sushi": {
+   "name": "Sushi rice",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 734.011,
+    "energy_kcal": 172.781,
+    "fat": 0.182,
+    "saturates": 0.045,
+    "carbohydrate": 39.326,
+    "sugars": 2.845,
+    "protein": 3.051,
+    "salt": 1.129
+   },
+   "source": "Fourth batch HP BATCH READY SUSHI RICE = cooked sushi rice 6 kg (3 kg Yutaka rice + 3 kg water) + 600 g HP BATCH Rice dressing (vinegar 10 l, salt 2 kg, sugar 5 kg)"
+  },
+  "brown": {
+   "name": "Brown rice",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 823.834,
+    "energy_kcal": 196.67,
+    "fat": 1.018,
+    "saturates": 0,
+    "carbohydrate": 44.527,
+    "sugars": 3.246,
+    "protein": 4.024,
+    "salt": 1.334
+   },
+   "source": "Fourth batch HP BATCH READY BROWN RICE = cooked brown rice 5 kg (3 kg Yutaka brown rice + 4 kg water) + 600 g Rice dressing"
+  },
+  "quinoa": {
+   "name": "Quinoa",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 575.263,
+    "energy_kcal": 134.929,
+    "fat": 1.886,
+    "saturates": 0,
+    "carbohydrate": 23.975,
+    "sugars": 1.56,
+    "protein": 5.876,
+    "salt": 0
+   },
+   "source": "Fourth batch HP BATCH COOKED WHITE QUINOA = 2 kg Merchant Gourmet quinoa + 4 kg water → 5.514 kg"
+  },
+  "slaw": {
+   "name": "Veg slaw",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 191.297,
+    "energy_kcal": 45.698,
+    "fat": 2.69,
+    "saturates": 0.32,
+    "carbohydrate": 3.991,
+    "sugars": 3.751,
+    "protein": 1.11,
+    "salt": 0.919
+   },
+   "source": "Fourth batch HP BATCH VEG SLAW = 1 kg Fresh U Honi slaw + 200 g HP BATCH SLAW DRESSING (salt, sugar, vinegar, soy, sesame oil)"
+  },
+  "leaves": {
+   "name": "Mixed leaves",
+   "status": "V",
+   "per_100g": {
+    "energy_kj": 84,
+    "energy_kcal": 20,
+    "fat": 0.4,
+    "saturates": 0.1,
+    "carbohydrate": 2,
+    "sugars": 1.5,
+    "protein": 2,
+    "salt": 0.1
+   },
+   "source": "Fresh U Baby Mixed Leaf spec — Fourth lists “Joe's mixed leaves”: confirm same product"
+  },
+  "tortilla": {
+   "name": "Tortilla chips",
+   "status": "R",
+   "per_100g": {
+    "energy_kj": 2110,
+    "energy_kcal": 504,
+    "fat": 27,
+    "saturates": 2.9,
+    "carbohydrate": 61,
+    "sugars": 2.5,
+    "protein": 7.2,
+    "salt": 1.6
+   },
+   "source": "Fourth: La Mexicana salted tortilla chips — no spec on file; generic UK tortilla-chip values used until the La Mexicana spec is added"
+  },
+  "dressing": {
+   "name": "Rice dressing",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 344.999,
+    "energy_kcal": 82.137,
+    "fat": 0.099,
+    "saturates": 0,
+    "carbohydrate": 17.21,
+    "sugars": 13.581,
+    "protein": 2.855,
+    "salt": 5.229
+   },
+   "source": "Fourth batch HP BATCH NEW RICE DRESSING (agave 150, yuzu seasoning 60, water 200, GF soy 350) — the 25 g used in the Fourth bowl recipes"
+  },
+  "salmon": {
+   "name": "Salmon",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 932,
+    "energy_kcal": 224,
+    "fat": 16,
+    "saturates": 3,
+    "carbohydrate": 0,
+    "sugars": 0,
+    "protein": 20,
+    "salt": 0.1
+   },
+   "source": "True World HDSKIRIMI / SLFC300 fresh diced salmon"
+  },
+  "tuna": {
+   "name": "Marinated tuna",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 418.737,
+    "energy_kcal": 98.985,
+    "fat": 1.43,
+    "saturates": 0.31,
+    "carbohydrate": 1.959,
+    "sugars": 1.405,
+    "protein": 19.231,
+    "salt": 1.033
+   },
+   "source": "Fourth batch HP BATCH MARINATED TUNA = 1 kg red tuna cubes (True World PROM600) + 10 g spring onion + 100 g TUNA MARINADE (ginger, sriracha, shoyu sauce)"
+  },
+  "prawns": {
+   "name": "Swicy prawns",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 528.728,
+    "energy_kcal": 126.539,
+    "fat": 3.526,
+    "saturates": 0.574,
+    "carbohydrate": 7.757,
+    "sugars": 5.786,
+    "protein": 15.772,
+    "salt": 1.676
+   },
+   "source": "Fourth batch HP BATCH SWICY PRAWNS = 500 g boiled prawns (31/40 P&D, cooked yield 69%) + 160 g SWICY SAUCE. Piece weight 7.5 g (BYO scoop 30 g = 4 pieces)"
+  },
+  "tofu": {
+   "name": "Organic tofu",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 418,
+    "energy_kcal": 100,
+    "fat": 5.4,
+    "saturates": 0.9,
+    "carbohydrate": 1.1,
+    "sugars": 0.7,
+    "protein": 11.5,
+    "salt": 0.7
+   },
+   "source": "Leathams VGN017 Clear Spot organic tofu"
+  },
+  "chicken": {
+   "name": "Grilled chicken",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 514,
+    "energy_kcal": 122,
+    "fat": 1.8,
+    "saturates": 0.6,
+    "carbohydrate": 1.2,
+    "sugars": 1.2,
+    "protein": 25.1,
+    "salt": 0.76
+   },
+   "source": "Leathams CHI204 chargrilled chicken breast"
+  },
+  "crab": {
+   "name": "Crab salad",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 771.88,
+    "energy_kcal": 183.836,
+    "fat": 11.304,
+    "saturates": 0.982,
+    "carbohydrate": 13.874,
+    "sugars": 4.138,
+    "protein": 7.104,
+    "salt": 2.315
+   },
+   "source": "Fourth batch HP BATCH CRAB SALAD = 1 kg crab sticks (True World CRAB400) + 50 g spring onion + 200 g Hellmann's + 50 g soy + 10 g yuzu + 6 g salt + 150 g apple"
+  },
+  "edamame": {
+   "name": "Edamame",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 603,
+    "energy_kcal": 144,
+    "fat": 6.1,
+    "saturates": 0.7,
+    "carbohydrate": 7.4,
+    "sugars": 3.5,
+    "protein": 12.5,
+    "salt": 0.007
+   },
+   "source": "Fourth: Edamame PEELED soybeans 500 g = Tazaki YK70703 Yutaka shelled edamame"
+  },
+  "mango": {
+   "name": "Mango",
+   "status": "V",
+   "per_100g": {
+    "energy_kj": 326,
+    "energy_kcal": 77,
+    "fat": 0,
+    "saturates": 0,
+    "carbohydrate": 17.4,
+    "sugars": 11.8,
+    "protein": 0.6,
+    "salt": 0.01
+   },
+   "source": "Fourth: IQF diced mango — Leathams FRZ413 values; confirm supplier"
+  },
+  "spring": {
+   "name": "Spring onion",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 151,
+    "energy_kcal": 35,
+    "fat": 0,
+    "saturates": 0,
+    "carbohydrate": 8.5,
+    "sugars": 8.5,
+    "protein": 0.9,
+    "salt": 0.03
+   },
+   "source": "Worldwide Catering spring onions"
+  },
+  "pcuc": {
+   "name": "Pickled cucumber",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 61.996,
+    "energy_kcal": 14.505,
+    "fat": 0.549,
+    "saturates": 0.001,
+    "carbohydrate": 1.269,
+    "sugars": 1.207,
+    "protein": 0.924,
+    "salt": 1.496
+   },
+   "source": "Fourth batch HP BATCH SUNOMONO CUCUMBERS = 3 kg sliced cucumber + 300 g sunomono dressing (ginger juice, rice vinegar, 350 g salt). Calculated on ingredients in; the drained liquid is not deducted"
+  },
+  "avocado": {
+   "name": "Smashed avocado",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 866.38,
+    "energy_kcal": 206.677,
+    "fat": 18.426,
+    "saturates": 3.072,
+    "carbohydrate": 8.376,
+    "sugars": 0.079,
+    "protein": 1.894,
+    "salt": 0.881
+   },
+   "source": "Fourth batch HP BATCH AVOCADO = 1 kg chunky avocado pulp + 100 g Hass + 36 g lemon juice + 10 g salt"
+  },
+  "conion": {
+   "name": "Crispy onion",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 2450,
+    "energy_kcal": 590,
+    "fat": 44,
+    "saturates": 21,
+    "carbohydrate": 40,
+    "sugars": 9,
+    "protein": 6,
+    "salt": 1.2
+   },
+   "source": "Crispy fried onions — Leathams ONI106 values (the Tazaki F7003 sheet has kJ/kcal and sat/fibre transposed)"
+  },
+  "sesame": {
+   "name": "Sesame seeds",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 2190,
+    "energy_kcal": 528,
+    "fat": 41,
+    "saturates": 6.9,
+    "carbohydrate": 18,
+    "sugars": 2.4,
+    "protein": 22,
+    "salt": 0.07
+   },
+   "source": "Fourth batch HP BATCH SESAME SEED MIX (black + white Yutaka). 3 shakes = 2 g (Fourth bowl recipe)"
+  },
+  "chilli": {
+   "name": "Red chilli",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 109,
+    "energy_kcal": 26,
+    "fat": 0.3,
+    "saturates": 0,
+    "carbohydrate": 4.2,
+    "sugars": 4.2,
+    "protein": 1.8,
+    "salt": 0.03
+   },
+   "source": "Worldwide Catering red chillies"
+  },
+  "seaweed": {
+   "name": "Seaweed salad",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 335,
+    "energy_kcal": 80,
+    "fat": 2,
+    "saturates": 0,
+    "carbohydrate": 11,
+    "sugars": 10,
+    "protein": 1,
+    "salt": 2.2
+   },
+   "source": "Fourth: SEAWEED HIYASHI WAKAME KAISO = True World HIYA100 (carbohydrate shown without its 6 g fibre)"
+  },
+  "broccoli": {
+   "name": "Broccoli",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 146,
+    "energy_kcal": 34,
+    "fat": 0.6,
+    "saturates": 0.15,
+    "carbohydrate": 3.2,
+    "sugars": 1.9,
+    "protein": 4.3,
+    "salt": 0.0225
+   },
+   "source": "Worldwide Catering broccoli"
+  },
+  "rcab": {
+   "name": "Pickled red cabbage",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 152.262,
+    "energy_kcal": 35.928,
+    "fat": 0.245,
+    "saturates": 0,
+    "carbohydrate": 7.308,
+    "sugars": 6.829,
+    "protein": 0.902,
+    "salt": 0.803
+   },
+   "source": "Fourth batch HP BATCH PICKLE RED CABBAGE IP = 1 kg red cabbage + 250 g pickle juice (vinegar, sugar, salt, lemon)"
+  },
+  "masago": {
+   "name": "Masago",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 439,
+    "energy_kcal": 105,
+    "fat": 0.1,
+    "saturates": 0,
+    "carbohydrate": 16,
+    "sugars": 16,
+    "protein": 10,
+    "salt": 4.4
+   },
+   "source": "True World MASO200 masago"
+  },
+  "furikake": {
+   "name": "Furikake",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 2198,
+    "energy_kcal": 525,
+    "fat": 39.3,
+    "saturates": 5.83,
+    "carbohydrate": 12,
+    "sugars": 6,
+    "protein": 23.9,
+    "salt": 4.7
+   },
+   "source": "Tazaki L1212 Urashima nori seaweed furikake (spec 04.03.2024). Confirmed by Head of Food as the furikake in use. 2 shakes ≈ 1.3 g (estimated from sesame: 3 shakes = 2 g)"
+  },
+  "ginger": {
+   "name": "Pickled ginger",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 143,
+    "energy_kcal": 34,
+    "fat": 0,
+    "saturates": 0,
+    "carbohydrate": 6.7,
+    "sugars": 0,
+    "protein": 0.9,
+    "salt": 1.52
+   },
+   "source": "Fourth: GINGER NON COLOUR YUTAKA 1.6 kg = Tazaki YK70186"
+  },
+  "carrot": {
+   "name": "Shredded carrots",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 146,
+    "energy_kcal": 34,
+    "fat": 0.4,
+    "saturates": 0.1,
+    "carbohydrate": 7.7,
+    "sugars": 7.2,
+    "protein": 0.5,
+    "salt": 0.0675
+   },
+   "source": "Worldwide Catering carrots"
+  },
+  "jps": {
+   "name": "Japanese pickled salad",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 332.398,
+    "energy_kcal": 79.931,
+    "fat": 4.929,
+    "saturates": 0.532,
+    "carbohydrate": 5.958,
+    "sugars": 5.505,
+    "protein": 1.369,
+    "salt": 0.591
+   },
+   "source": "Fourth batch HP BATCH PICKLE JAPANESE SALAD = 1 kg white cabbage + 300 g HP BATCH SESAME DRESSING"
+  },
+  "bokchoi": {
+   "name": "Bok choi",
+   "status": "R",
+   "per_100g": {
+    "energy_kj": 54,
+    "energy_kcal": 13,
+    "fat": 0.2,
+    "saturates": 0,
+    "carbohydrate": 1.2,
+    "sugars": 1.2,
+    "protein": 1.5,
+    "salt": 0.16
+   },
+   "source": "Generic reference (pak choi) — Fresh U spec has no nutrition"
+  },
+  "coriander": {
+   "name": "Coriander",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 74,
+    "energy_kcal": 18,
+    "fat": 0.5,
+    "saturates": 0,
+    "carbohydrate": 1.2,
+    "sugars": 0.9,
+    "protein": 2.1,
+    "salt": 0.115
+   },
+   "source": "Worldwide Catering coriander"
+  },
+  "pineapple": {
+   "name": "Pineapple",
+   "status": "R",
+   "per_100g": {
+    "energy_kj": 176,
+    "energy_kcal": 41,
+    "fat": 0.2,
+    "saturates": 0,
+    "carbohydrate": 10.1,
+    "sugars": 10.1,
+    "protein": 0.4,
+    "salt": 0.005
+   },
+   "source": "Generic reference (raw pineapple)"
+  },
+  "sweetcorn": {
+   "name": "Grilled sweetcorn",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 375,
+    "energy_kcal": 89,
+    "fat": 1.5,
+    "saturates": 0.3,
+    "carbohydrate": 13.9,
+    "sugars": 6.3,
+    "protein": 3.3,
+    "salt": 0.01
+   },
+   "source": "Leathams IQF grilled sweetcorn"
+  },
+  "nori": {
+   "name": "Nori",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 1165,
+    "energy_kcal": 279,
+    "fat": 1,
+    "saturates": 0.3,
+    "carbohydrate": 8.4,
+    "sugars": 0.2,
+    "protein": 37.6,
+    "salt": 0.5
+   },
+   "source": "Tazaki K3302 Takaokaya yakinori"
+  },
+  "seeds": {
+   "name": "Super seeds",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 2358,
+    "energy_kcal": 569,
+    "fat": 45,
+    "saturates": 6.1,
+    "carbohydrate": 13,
+    "sugars": 1.5,
+    "protein": 25,
+    "salt": 0.7
+   },
+   "source": "Omega sprinkles “Superseeds” (Munchy Seeds Mega Omega)"
+  },
+  "s_cg": {
+   "name": "Chilli garlic sauce",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 765.857,
+    "energy_kcal": 183.863,
+    "fat": 10.951,
+    "saturates": 1.353,
+    "carbohydrate": 17.991,
+    "sugars": 17.176,
+    "protein": 1.793,
+    "salt": 6.172
+   },
+   "source": "Fourth batch HP BATCH CHILLI GARLIC SAUCE = LKK chilli garlic paste 4.42 kg + honey 1.38 kg + sesame oil 1.1 kg + soy 1.02 kg + water 1.69 kg"
+  },
+  "s_ss": {
+   "name": "Sesame soy",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 855.087,
+    "energy_kcal": 205.568,
+    "fat": 14.916,
+    "saturates": 1.787,
+    "carbohydrate": 14.307,
+    "sugars": 12.476,
+    "protein": 3.028,
+    "salt": 4.886
+   },
+   "source": "Fourth batch HP BATCH SESAME SOY SAUCE = GF soy 6 kg, sesame oil 2 kg, sugar 1.5 kg, water 1.5 kg, vinegar 0.9 kg, ginger juice 0.45 kg"
+  },
+  "s_gs": {
+   "name": "Ginger & soy",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 475.068,
+    "energy_kcal": 113.446,
+    "fat": 5.952,
+    "saturates": 0.753,
+    "carbohydrate": 12.445,
+    "sugars": 9.279,
+    "protein": 1.672,
+    "salt": 1.837
+   },
+   "source": "Fourth batch HP BATCH GINGER & SOY SAUCE"
+  },
+  "s_cms": {
+   "name": "Citrus masago sriracha",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 1491.027,
+    "energy_kcal": 356.188,
+    "fat": 35.065,
+    "saturates": 2.996,
+    "carbohydrate": 10.01,
+    "sugars": 8.566,
+    "protein": 1.236,
+    "salt": 2.286
+   },
+   "source": "Fourth batch HP BATCH SRIRACHA MAYO SAUCE (Hellmann's, sriracha, water, masago, yuzu, soy, honey) — the sauce used in the Fourth Sriracha Mayo Salmon recipe"
+  },
+  "s_ter": {
+   "name": "Teriyaki sauce",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 708.94,
+    "energy_kcal": 167.249,
+    "fat": 1.121,
+    "saturates": 0.134,
+    "carbohydrate": 35.912,
+    "sugars": 34.185,
+    "protein": 2.98,
+    "salt": 4.964
+   },
+   "source": "Fourth batch HP BATCH TERIYAKI SAUCE = GF soy 4 kg, sugar 2 kg, vinegar 1 kg, brown sugar 0.8 kg, water, sesame oil"
+  },
+  "s_wm": {
+   "name": "Wasabi mayo",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 1413.08,
+    "energy_kcal": 342.625,
+    "fat": 30.055,
+    "saturates": 2.231,
+    "carbohydrate": 9.642,
+    "sugars": 2.447,
+    "protein": 0.987,
+    "salt": 2.022
+   },
+   "source": "Fourth batch HP BATCH WASABI MAYO SAUCE = vegan mayo 500 g, water 190 g, wasabi paste 120 g, vinegar 100 g, soy 75 g"
+  },
+  "s_my": {
+   "name": "Miso yuzu",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 382.085,
+    "energy_kcal": 90.604,
+    "fat": 1.204,
+    "saturates": 0.177,
+    "carbohydrate": 16.966,
+    "sugars": 13.943,
+    "protein": 2.645,
+    "salt": 4.008
+   },
+   "source": "Fourth batch HP BATCH MISO YUZU SAUCE = water 2.4 kg, Hikari miso 1 kg, sugar 0.6 kg, yuzu seasoning 0.6 kg, soy, lemon"
+  },
+  "curry": {
+   "name": "Japanese curry sauce",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 463.806,
+    "energy_kcal": 110.865,
+    "fat": 7.495,
+    "saturates": 4.63,
+    "carbohydrate": 9.529,
+    "sugars": 3.446,
+    "protein": 1.316,
+    "salt": 1.53
+   },
+   "source": "Fourth batch HP BATCH CURRY SAUCE = 300 g House Java curry mix (Tazaki F0553) + 1.4 kg water → 1.445 kg"
+  },
+  "s_goch": {
+   "name": "Sweet gochujang",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 512.347,
+    "energy_kcal": 122.364,
+    "fat": 1.733,
+    "saturates": 0.203,
+    "carbohydrate": 24.165,
+    "sugars": 21.695,
+    "protein": 1.049,
+    "salt": 3.222
+   },
+   "source": "Fourth batch HP BATCH SWEET GOCHUJANG SAUCE = sweet chilli 700, water 300, chilli garlic sauce 200, gochujang 150, vinegar 100, soy 100. Gochujang: Tazaki YK70416 Yutaka gochujang (confirmed by Head of Food)"
+  },
+  "misosauce": {
+   "name": "Sweet miso sauce",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 887.77,
+    "energy_kcal": 210.817,
+    "fat": 4.692,
+    "saturates": 0.617,
+    "carbohydrate": 36.014,
+    "sugars": 32.324,
+    "protein": 4.634,
+    "salt": 5.728
+   },
+   "source": "Fourth batch HP BATCH SWEET MISO SAUCE = Hikari miso 1 kg, sugar 875 g, vinegar 600 g, soy 500 g, sesame oil 90 g. Miso salmon batch = 1 salmon portion + 60 g of this sauce"
+  },
+  "karaage": {
+   "name": "Chicken karaage",
+   "status": "V",
+   "per_100g": {
+    "energy_kj": 952.273,
+    "energy_kcal": 227.273,
+    "fat": 8.523,
+    "saturates": 5.114,
+    "carbohydrate": 16.477,
+    "sugars": 0,
+    "protein": 20,
+    "salt": 1.511
+   },
+   "source": "Fourth batch HP BATCH CHICKEN KARAAGE = 1 kg karaage → 0.88 kg cooked. Values: True World KARAAGE1 ÷ 0.88 — confirm supplier (Yutaka YK70708 is also on file). Frying oil not measured"
+  },
+  "katsu": {
+   "name": "Chicken katsu",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 972,
+    "energy_kcal": 232,
+    "fat": 12.5,
+    "saturates": 5.49,
+    "carbohydrate": 14,
+    "sugars": 0.5,
+    "protein": 15,
+    "salt": 0.85
+   },
+   "source": "Fourth: Cooked chicken katsu = Tazaki Q0274 HS cooked chicken katsu 100 g piece"
+  },
+  "pumpkin": {
+   "name": "Pumpkin croquette",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 584,
+    "energy_kcal": 138,
+    "fat": 0.5,
+    "saturates": 0.1,
+    "carbohydrate": 27.2,
+    "sugars": 6.2,
+    "protein": 4.59,
+    "salt": 0.39
+   },
+   "source": "Tazaki YK70709 Yutaka pumpkin croquette, 60 g each. Values as supplied (frozen); oil taken up in frying not included"
+  },
+  "misosalmon": {
+   "name": "Miso salmon",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 932,
+    "energy_kcal": 224,
+    "fat": 16,
+    "saturates": 3,
+    "carbohydrate": 0,
+    "sugars": 0,
+    "protein": 20,
+    "salt": 0.1
+   },
+   "source": "Fourth: FRESH SALMON KIRIMI portion = True World HDSKIRIMI, 140 g ± 10 g per portion"
+  },
+  "noodles": {
+   "name": "Yakisoba noodles",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 704,
+    "energy_kcal": 168,
+    "fat": 1.7,
+    "saturates": 0.3,
+    "carbohydrate": 30.7,
+    "sugars": 1.8,
+    "protein": 3.1,
+    "salt": 1.8
+   },
+   "source": "Tazaki H1096A Miyakoichi yakisoba noodles, 160 g pack"
+  },
+  "paitan": {
+   "name": "Paitan broth",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 99.364,
+    "energy_kcal": 23.835,
+    "fat": 1.474,
+    "saturates": 0.126,
+    "carbohydrate": 1.451,
+    "sugars": 0.534,
+    "protein": 1.12,
+    "salt": 1.838
+   },
+   "source": "Fourth batch HP BATCH PAITAN STOCK = 1 kg Somi paitan soup (Tazaki C1036) + 8.5 kg water + 500 g GF soy → 9.5 kg"
+  },
+  "misosoup": {
+   "name": "Miso soup",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 75.385,
+    "energy_kcal": 18.036,
+    "fat": 0.553,
+    "saturates": 0.082,
+    "carbohydrate": 2.036,
+    "sugars": 1.036,
+    "protein": 1.024,
+    "salt": 1.259
+   },
+   "source": "Fourth HS BATCH MISO SOUP BASE = 200 g Hikari miso + 2 kg water + 10 g LKK mushroom seasoning"
+  },
+  "shoyu": {
+   "name": "Shoyu sauce",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 931.448,
+    "energy_kcal": 224.407,
+    "fat": 13.529,
+    "saturates": 1.618,
+    "carbohydrate": 21.65,
+    "sugars": 14.71,
+    "protein": 3.685,
+    "salt": 6.027
+   },
+   "source": "Fourth batch HP BATCH SHOYU SAUCE = sesame oil 100, GF soy 410, mirin 170"
+  },
+  "naruto": {
+   "name": "Narutomaki",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 452,
+    "energy_kcal": 108,
+    "fat": 1.7,
+    "saturates": 0.29,
+    "carbohydrate": 14.1,
+    "sugars": 4.3,
+    "protein": 8.9,
+    "salt": 2.13
+   },
+   "source": "True World NARUTO10 naruto maki"
+  },
+  "benishoga": {
+   "name": "Pickled ginger",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 143,
+    "energy_kcal": 34,
+    "fat": 0,
+    "saturates": 0,
+    "carbohydrate": 6.7,
+    "sugars": 0,
+    "protein": 0.9,
+    "salt": 1.52
+   },
+   "source": "Fourth: Yutaka red pickled ginger (benishoga) — Yutaka sushi ginger YK70186 values, confirmed by Head of Food"
+  },
+  "mayak": {
+   "name": "Mayak egg",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 511.744,
+    "energy_kcal": 122.23,
+    "fat": 7.511,
+    "saturates": 2.438,
+    "carbohydrate": 3.147,
+    "sugars": 2.995,
+    "protein": 10.525,
+    "salt": 0.984
+   },
+   "source": "Fourth batch HP BATCH MAYAK EGGS (20 eggs in 1.3 kg mayak dressing). Half egg = 25 g boiled egg (Fresh U spec) + 5 g dressing absorbed (estimate — not measured)"
+  },
+  "beef": {
+   "name": "Beef",
+   "status": "R",
+   "per_100g": {
+    "energy_kj": 1803.333,
+    "energy_kcal": 431.111,
+    "fat": 40.222,
+    "saturates": 17.111,
+    "carbohydrate": 0,
+    "sugars": 0,
+    "protein": 16,
+    "salt": 0.133
+   },
+   "source": "Fourth batch HP BATCH COOKED BEEF = 500 g beef karubi (short rib slices, confirmed) → 450 g. No beef spec on file: generic raw beef short rib values (388 kcal, 36 g fat per 100 g)"
+  },
+  "bprawns": {
+   "name": "Blanched prawns",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 388.406,
+    "energy_kcal": 92.754,
+    "fat": 0.565,
+    "saturates": 0.145,
+    "carbohydrate": 1.594,
+    "sugars": 0,
+    "protein": 20.435,
+    "salt": 1.565
+   },
+   "source": "Fourth batch HP BATCH BOILED PRAWNS (31/40 P&D, cooked yield 69%). 6 pieces = 82.5 g (Fourth ramen recipe)"
+  },
+  "gyoza": {
+   "name": "Chicken gyoza",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 618,
+    "energy_kcal": 147,
+    "fat": 2.8,
+    "saturates": 0.3,
+    "carbohydrate": 22,
+    "sugars": 2.5,
+    "protein": 7.2,
+    "salt": 1.1
+   },
+   "source": "True World GYOZA7 chicken & vegetable gyoza, 20 g each. Oil used for cooking not included"
+  },
+  "ebigyoza": {
+   "name": "Ebi gyoza",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 802,
+    "energy_kcal": 191,
+    "fat": 8.3,
+    "saturates": 1.3,
+    "carbohydrate": 18.5,
+    "sugars": 2,
+    "protein": 10.2,
+    "salt": 0.4
+   },
+   "source": "True World GYOZA5 ebi & leek gyoza, 25 g each. Oil used for cooking not included"
+  },
+  "yakitori": {
+   "name": "Yakitori chicken skewer",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 649,
+    "energy_kcal": 155,
+    "fat": 4.8,
+    "saturates": 1.6,
+    "carbohydrate": 6.3,
+    "sugars": 6.3,
+    "protein": 21.7,
+    "salt": 1.17
+   },
+   "source": "True World YAKITORI, 40 g per skewer"
+  },
+  "tsukune": {
+   "name": "Tsukune skewer",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 860,
+    "energy_kcal": 206,
+    "fat": 14,
+    "saturates": 4.8,
+    "carbohydrate": 1.7,
+    "sugars": 1.7,
+    "protein": 18,
+    "salt": 1.09
+   },
+   "source": "True World YAKITSUK, ~40 g per skewer"
+  },
+  "edapod": {
+   "name": "Edamame (in pods)",
+   "status": "V",
+   "per_100g": {
+    "energy_kj": 524,
+    "energy_kcal": 125,
+    "fat": 2.5,
+    "saturates": 0.4,
+    "carbohydrate": 13,
+    "sugars": 1.8,
+    "protein": 12,
+    "salt": 1
+   },
+   "source": "True World EDAMAME frozen in pod — confirm product for the side"
+  },
+  "maldon": {
+   "name": "Maldon salt",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 0,
+    "energy_kcal": 0,
+    "fat": 0,
+    "saturates": 0,
+    "carbohydrate": 0,
+    "sugars": 0,
+    "protein": 0,
+    "salt": 100
+   },
+   "source": "sea salt"
+  },
+  "wakame": {
+   "name": "Hydrated wakame",
+   "status": "V",
+   "per_100g": {
+    "energy_kj": 86,
+    "energy_kcal": 20.6,
+    "fat": 0.16,
+    "saturates": 0.04,
+    "carbohydrate": 1.05,
+    "sugars": 0.49,
+    "protein": 1.96,
+    "salt": 2.11
+   },
+   "source": "Tazaki YK70241 Yutaka dried wakame ÷ 10 (assumes 1 g dried → 10 g hydrated — to confirm)"
+  },
+  "hsrice": {
+   "name": "Sushi rice (rolls)",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 866.097,
+    "energy_kcal": 203.899,
+    "fat": 0.211,
+    "saturates": 0.053,
+    "carbohydrate": 46.534,
+    "sugars": 4.177,
+    "protein": 3.532,
+    "salt": 1.273
+   },
+   "source": "Fourth HS BATCH READY SUSHI RICE = HS cooked sushi rice (1 kg rice + 0.9 kg water → 1.7 kg) + 200 g HS sushi rice dressing (vinegar 2.5 kg, salt 600 g, sugar 1.8 kg, mirin 300 g)"
+  },
+  "sushinori": {
+   "name": "Nori",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 1165,
+    "energy_kcal": 279,
+    "fat": 1,
+    "saturates": 0.3,
+    "carbohydrate": 8.4,
+    "sugars": 0.2,
+    "protein": 40.3,
+    "salt": 0.5
+   },
+   "source": "Kofuku / Takaokaya yakinori full sheet = 2.5 g (Tazaki K33021, 125 g / 50 sheets); half sheet 1.25 g"
+  },
+  "avo": {
+   "name": "Avocado",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 899.6,
+    "energy_kcal": 214.6,
+    "fat": 19.19,
+    "saturates": 3.2,
+    "carbohydrate": 8.51,
+    "sugars": 0,
+    "protein": 1.96,
+    "salt": 0.009
+   },
+   "source": "Hass avocado — Leathams VEG121 values"
+  },
+  "cucumber": {
+   "name": "Cucumber",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 60,
+    "energy_kcal": 14,
+    "fat": 0.6,
+    "saturates": 0,
+    "carbohydrate": 1.2,
+    "sugars": 1.2,
+    "protein": 1,
+    "salt": 0.01
+   },
+   "source": "Worldwide Catering cucumber"
+  },
+  "crabmix": {
+   "name": "Crab mix",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 771.88,
+    "energy_kcal": 183.836,
+    "fat": 11.304,
+    "saturates": 0.982,
+    "carbohydrate": 13.874,
+    "sugars": 4.138,
+    "protein": 7.104,
+    "salt": 2.315
+   },
+   "source": "Fourth HP BATCH CRAB SALAD (used in the G&G California uramaki)"
+  },
+  "spicysalmon": {
+   "name": "Spicy salmon",
+   "status": "C",
+   "per_100g": {
+    "energy_kj": 991,
+    "energy_kcal": 237.833,
+    "fat": 18.117,
+    "saturates": 2.925,
+    "carbohydrate": 1.942,
+    "sugars": 1.783,
+    "protein": 16.858,
+    "salt": 0.64
+   },
+   "source": "Fourth HS BATCH SPICY SALMON MIX = 1 kg salmon tartare + 200 g spicy mayo (Hellmann's and sriracha 50/50)"
+  },
+  "panko": {
+   "name": "Panko",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 1510,
+    "energy_kcal": 361,
+    "fat": 0.7,
+    "saturates": 0.31,
+    "carbohydrate": 82,
+    "sugars": 0,
+    "protein": 6.8,
+    "salt": 0.001
+   },
+   "source": "Tazaki J4100 Ueman GF rice panko"
+  },
+  "eel": {
+   "name": "Eel",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 1073,
+    "energy_kcal": 257,
+    "fat": 16,
+    "saturates": 4,
+    "carbohydrate": 11,
+    "sugars": 9.7,
+    "protein": 18,
+    "salt": 1.8
+   },
+   "source": "Fourth: sliced eel unagi 20 pcs = Tazaki Q2707 sliced grilled eel, 8 g per slice"
+  },
+  "eelsauce": {
+   "name": "Eel sauce",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 693,
+    "energy_kcal": 163,
+    "fat": 0,
+    "saturates": 0,
+    "carbohydrate": 37.8,
+    "sugars": 29.4,
+    "protein": 2.9,
+    "salt": 5
+   },
+   "source": "Tazaki C0408 Bansankan unagi no tare"
+  },
+  "ebi": {
+   "name": "Boiled prawn",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 544,
+    "energy_kcal": 180,
+    "fat": 1.2,
+    "saturates": 0.7,
+    "carbohydrate": 21.6,
+    "sugars": 2,
+    "protein": 8.1,
+    "salt": 0.98
+   },
+   "source": "Fourth: SUSHI EBI 5L 30 pcs = True World SU5L200, 240 g / 30 = 8 g each. Spec values confirmed by Head of Food (note: the spec states 180 kcal but 544 kJ ≈ 130 kcal)"
+  },
+  "ebifry": {
+   "name": "Crispy prawn",
+   "status": "V",
+   "per_100g": {
+    "energy_kj": 557,
+    "energy_kcal": 133,
+    "fat": 1.23,
+    "saturates": 0.32,
+    "carbohydrate": 22.5,
+    "sugars": 2.49,
+    "protein": 8,
+    "salt": 0.7
+   },
+   "source": "Fourth: Ebi tempura = Tazaki Q0133 ebi fry, 30 g each. Frying oil not included"
+  },
+  "kewpie": {
+   "name": "Kewpie mayo",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 2778,
+    "energy_kcal": 664,
+    "fat": 72.2,
+    "saturates": 8.5,
+    "carbohydrate": 0.6,
+    "sugars": 0.3,
+    "protein": 2.4,
+    "salt": 1.7
+   },
+   "source": "Tazaki F0645 Kewpie"
+  },
+  "yuzukosho": {
+   "name": "Yuzu kosho",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 201,
+    "energy_kcal": 48,
+    "fat": 0.9,
+    "saturates": 0.02,
+    "carbohydrate": 7.4,
+    "sugars": 2.4,
+    "protein": 2.5,
+    "salt": 20.8
+   },
+   "source": "Tazaki F0199 yuzu kosho"
+  },
+  "redcab": {
+   "name": "Red cabbage",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 89,
+    "energy_kcal": 21,
+    "fat": 0.3,
+    "saturates": 0,
+    "carbohydrate": 3.7,
+    "sugars": 3.3,
+    "protein": 1.1,
+    "salt": 0.02
+   },
+   "source": "Worldwide Catering"
+  },
+  "chinese": {
+   "name": "Chinese leaf",
+   "status": "R",
+   "per_100g": {
+    "energy_kj": 51,
+    "energy_kcal": 12,
+    "fat": 0.2,
+    "saturates": 0,
+    "carbohydrate": 1.4,
+    "sugars": 1.4,
+    "protein": 1,
+    "salt": 0.02
+   },
+   "source": "Generic reference (CoFID)"
+  },
+  "parsley": {
+   "name": "Parsley",
+   "status": "R",
+   "per_100g": {
+    "energy_kj": 142,
+    "energy_kcal": 34,
+    "fat": 1.3,
+    "saturates": 0.2,
+    "carbohydrate": 2.7,
+    "sugars": 2.3,
+    "protein": 3,
+    "salt": 0.08
+   },
+   "source": "Generic reference (CoFID)"
+  },
+  "iceberg": {
+   "name": "Iceberg lettuce",
+   "status": "S",
+   "per_100g": {
+    "energy_kj": 48,
+    "energy_kcal": 11,
+    "fat": 0.1,
+    "saturates": 0.03,
+    "carbohydrate": 1.4,
+    "sugars": 1.4,
+    "protein": 1.2,
+    "salt": 0.0225
+   },
+   "source": "Worldwide Catering"
+  }
+ },
+ "bowls": {
+  "sizes": [
+   "Regular",
+   "Large"
+  ],
+  "bases": {
+   "sushi": {
+    "name": "Sushi rice",
+    "regular_g": 200,
+    "large_g": 300
+   },
+   "brown": {
+    "name": "Brown rice",
+    "regular_g": 200,
+    "large_g": 300
+   },
+   "slaw": {
+    "name": "Veg slaw",
+    "regular_g": 120,
+    "large_g": 180
+   },
+   "quinoa": {
+    "name": "Quinoa",
+    "regular_g": 180,
+    "large_g": 230
+   },
+   "tortilla": {
+    "name": "Tortilla chips",
+    "regular_g": 70,
+    "large_g": 100
+   },
+   "leaves": {
+    "name": "Mixed leaves",
+    "regular_g": 40,
+    "large_g": 60
+   }
+  },
+  "two_bases": "Customer can pick 1 or 2 bases. With 2 bases each base is half its portion (50/50).",
+  "rice_bases": [
+   "sushi",
+   "brown",
+   "quinoa"
+  ],
+  "rice_dressing": {
+   "ingredient": "dressing",
+   "grams": 25,
+   "rule": "Added once (25 g, both sizes) when at least one chosen base is a rice base (sushi, brown, quinoa). On by default; the customer can switch it off."
+  },
+  "sauce_portion_g": {
+   "regular": 30,
+   "large": 60
+  },
+  "signature": {
+   "rule": "Each signature bowl has a default base, proteins, toppings and sauce, each with its own Regular/Large portion. Customer can change the base (except fixed-base bowls), remove proteins or toppings, add proteins/toppings/crunch, switch sauce off and toggle rice dressing.",
+   "added_protein": "A protein added to a signature bowl uses the signature portion: 60 g Regular / 90 g Large; prawns 6 pcs (45 g) Regular / 10 pcs (75 g) Large.",
+   "added_topping_or_crunch": "Uses the BYO portion of that topping/crunch (same for both sizes).",
+   "bowls": [
+    {
+     "name": "Honi Salmon",
+     "default_base": "sushi",
+     "base_fixed": false,
+     "proteins": [
+      {
+       "ingredient": "salmon",
+       "regular": 60,
+       "large": 90
+      }
+     ],
+     "toppings": [
+      {
+       "ingredient": "edamame",
+       "regular": 30,
+       "large": 60
+      },
+      {
+       "ingredient": "mango",
+       "regular": 60,
+       "large": 60
+      },
+      {
+       "ingredient": "spring",
+       "regular": 8,
+       "large": 15
+      },
+      {
+       "ingredient": "pcuc",
+       "regular": 40,
+       "large": 60
+      },
+      {
+       "ingredient": "avocado",
+       "regular": 45,
+       "large": 45
+      },
+      {
+       "ingredient": "conion",
+       "regular": 6,
+       "large": 12
+      },
+      {
+       "ingredient": "sesame",
+       "regular": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       },
+       "large": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       }
+      }
+     ],
+     "sauce": "s_cg"
+    },
+    {
+     "name": "Ahi Tuna",
+     "default_base": "sushi",
+     "base_fixed": false,
+     "proteins": [
+      {
+       "ingredient": "tuna",
+       "regular": 60,
+       "large": 90
+      }
+     ],
+     "toppings": [
+      {
+       "ingredient": "edamame",
+       "regular": 30,
+       "large": 60
+      },
+      {
+       "ingredient": "chilli",
+       "regular": {
+        "count": 4,
+        "unit": "rings",
+        "grams": 2,
+        "portion_is_estimate": true
+       },
+       "large": {
+        "count": 7,
+        "unit": "rings",
+        "grams": 3.5,
+        "portion_is_estimate": true
+       }
+      },
+      {
+       "ingredient": "spring",
+       "regular": 8,
+       "large": 15
+      },
+      {
+       "ingredient": "pcuc",
+       "regular": 40,
+       "large": 60
+      },
+      {
+       "ingredient": "avocado",
+       "regular": 45,
+       "large": 45
+      },
+      {
+       "ingredient": "conion",
+       "regular": 6,
+       "large": 12
+      },
+      {
+       "ingredient": "sesame",
+       "regular": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       },
+       "large": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       }
+      }
+     ],
+     "sauce": "s_ss"
+    },
+    {
+     "name": "Sriracha Mayo Salmon",
+     "default_base": "sushi",
+     "base_fixed": false,
+     "proteins": [
+      {
+       "ingredient": "salmon",
+       "regular": 60,
+       "large": 90
+      }
+     ],
+     "toppings": [
+      {
+       "ingredient": "seaweed",
+       "regular": 60,
+       "large": 60
+      },
+      {
+       "ingredient": "mango",
+       "regular": 60,
+       "large": 60
+      },
+      {
+       "ingredient": "spring",
+       "regular": 8,
+       "large": 15
+      },
+      {
+       "ingredient": "sesame",
+       "regular": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       },
+       "large": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       }
+      }
+     ],
+     "sauce": "s_cms"
+    },
+    {
+     "name": "Avocado & Mango",
+     "default_base": "sushi",
+     "base_fixed": false,
+     "proteins": [],
+     "toppings": [
+      {
+       "ingredient": "edamame",
+       "regular": 30,
+       "large": 60
+      },
+      {
+       "ingredient": "seaweed",
+       "regular": 40,
+       "large": 60
+      },
+      {
+       "ingredient": "mango",
+       "regular": 60,
+       "large": 60
+      },
+      {
+       "ingredient": "avocado",
+       "regular": 45,
+       "large": 90
+      },
+      {
+       "ingredient": "spring",
+       "regular": 8,
+       "large": 15
+      },
+      {
+       "ingredient": "chilli",
+       "regular": {
+        "count": 4,
+        "unit": "rings",
+        "grams": 2,
+        "portion_is_estimate": true
+       },
+       "large": {
+        "count": 7,
+        "unit": "rings",
+        "grams": 3.5,
+        "portion_is_estimate": true
+       }
+      },
+      {
+       "ingredient": "sesame",
+       "regular": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       },
+       "large": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       }
+      }
+     ],
+     "sauce": "s_ss"
+    },
+    {
+     "name": "Tofu Teriyaki",
+     "default_base": "sushi",
+     "base_fixed": false,
+     "proteins": [
+      {
+       "ingredient": "tofu",
+       "regular": 60,
+       "large": 90
+      }
+     ],
+     "toppings": [
+      {
+       "ingredient": "edamame",
+       "regular": 30,
+       "large": 60
+      },
+      {
+       "ingredient": "mango",
+       "regular": 60,
+       "large": 60
+      },
+      {
+       "ingredient": "pcuc",
+       "regular": 40,
+       "large": 60
+      },
+      {
+       "ingredient": "chilli",
+       "regular": {
+        "count": 4,
+        "unit": "rings",
+        "grams": 2,
+        "portion_is_estimate": true
+       },
+       "large": {
+        "count": 7,
+        "unit": "rings",
+        "grams": 3.5,
+        "portion_is_estimate": true
+       }
+      },
+      {
+       "ingredient": "spring",
+       "regular": 8,
+       "large": 15
+      },
+      {
+       "ingredient": "sesame",
+       "regular": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       },
+       "large": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       }
+      }
+     ],
+     "sauce": "s_ter"
+    },
+    {
+     "name": "Teriyaki Chicken",
+     "default_base": "sushi",
+     "base_fixed": false,
+     "proteins": [
+      {
+       "ingredient": "chicken",
+       "regular": 60,
+       "large": 90
+      }
+     ],
+     "toppings": [
+      {
+       "ingredient": "edamame",
+       "regular": 30,
+       "large": 60
+      },
+      {
+       "ingredient": "broccoli",
+       "regular": 40,
+       "large": 60
+      },
+      {
+       "ingredient": "spring",
+       "regular": 8,
+       "large": 15
+      },
+      {
+       "ingredient": "sesame",
+       "regular": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       },
+       "large": {
+        "count": 3,
+        "unit": "shakes",
+        "grams": 2,
+        "portion_is_estimate": false
+       }
+      }
+     ],
+     "sauce": "s_ter"
+    },
+    {
+     "name": "Swicy Prawns",
+     "default_base": "sushi",
+     "base_fixed": true,
+     "proteins": [
+      {
+       "ingredient": "prawns",
+       "regular": {
+        "count": 6,
+        "unit": "pcs",
+        "grams": 45,
+        "portion_is_estimate": true
+       },
+       "large": {
+        "count": 10,
+        "unit": "pcs",
+        "grams": 75,
+        "portion_is_estimate": true
+       }
+      }
+     ],
+     "toppings": [
+      {
+       "ingredient": "tortilla",
+       "regular": {
+        "count": 7,
+        "unit": "pcs",
+        "grams": 21,
+        "portion_is_estimate": true
+       },
+       "large": {
+        "count": 7,
+        "unit": "pcs",
+        "grams": 21,
+        "portion_is_estimate": true
+       }
+      },
+      {
+       "ingredient": "mango",
+       "regular": 60,
+       "large": 60
+      },
+      {
+       "ingredient": "avocado",
+       "regular": 45,
+       "large": 45
+      },
+      {
+       "ingredient": "rcab",
+       "regular": 45,
+       "large": 45
+      },
+      {
+       "ingredient": "pcuc",
+       "regular": 40,
+       "large": 60
+      },
+      {
+       "ingredient": "masago",
+       "regular": 5,
+       "large": 5
+      },
+      {
+       "ingredient": "furikake",
+       "regular": {
+        "count": 2,
+        "unit": "shakes",
+        "grams": 1.3,
+        "portion_is_estimate": true
+       },
+       "large": {
+        "count": 2,
+        "unit": "shakes",
+        "grams": 1.3,
+        "portion_is_estimate": true
+       }
+      }
+     ],
+     "sauce": "s_cms"
+    }
+   ]
+  },
+  "build_your_own": {
+   "protein_scoops": {
+    "regular": 2,
+    "large": 3,
+    "extra_scoops": "Customer can add extra scoops of one protein; each adds one scoop."
+   },
+   "protein_scoop_portion": {
+    "salmon": 30,
+    "tuna": 30,
+    "prawns": {
+     "count": 4,
+     "unit": "pcs",
+     "grams": 30,
+     "portion_is_estimate": false
+    },
+    "tofu": 30,
+    "chicken": 30,
+    "crab": 30
+   },
+   "toppings": [
+    {
+     "ingredient": "pcuc",
+     "portion": 60
+    },
+    {
+     "ingredient": "seaweed",
+     "portion": 60
+    },
+    {
+     "ingredient": "masago",
+     "portion": 5
+    },
+    {
+     "ingredient": "broccoli",
+     "portion": 60
+    },
+    {
+     "ingredient": "ginger",
+     "portion": 30
+    },
+    {
+     "ingredient": "carrot",
+     "portion": 45
+    },
+    {
+     "ingredient": "avocado",
+     "portion": 45
+    },
+    {
+     "ingredient": "spring",
+     "portion": 15
+    },
+    {
+     "ingredient": "jps",
+     "portion": 45
+    },
+    {
+     "ingredient": "bokchoi",
+     "portion": 30
+    },
+    {
+     "ingredient": "edamame",
+     "portion": 60
+    },
+    {
+     "ingredient": "coriander",
+     "portion": 2
+    },
+    {
+     "ingredient": "rcab",
+     "portion": 45
+    },
+    {
+     "ingredient": "chilli",
+     "portion": {
+      "count": 7,
+      "unit": "rings",
+      "grams": 3.5,
+      "portion_is_estimate": true
+     }
+    },
+    {
+     "ingredient": "mango",
+     "portion": 60
+    },
+    {
+     "ingredient": "pineapple",
+     "portion": 30
+    },
+    {
+     "ingredient": "sweetcorn",
+     "portion": 30
+    }
+   ],
+   "crunch": [
+    {
+     "ingredient": "furikake",
+     "portion": {
+      "count": 2,
+      "unit": "shakes",
+      "grams": 1.3,
+      "portion_is_estimate": true
+     }
+    },
+    {
+     "ingredient": "nori",
+     "portion": 2
+    },
+    {
+     "ingredient": "seeds",
+     "portion": 10
+    },
+    {
+     "ingredient": "conion",
+     "portion": 12
+    },
+    {
+     "ingredient": "sesame",
+     "portion": {
+      "count": 3,
+      "unit": "shakes",
+      "grams": 2,
+      "portion_is_estimate": false
+     }
+    }
+   ],
+   "sauces": [
+    "s_wm",
+    "s_ss",
+    "s_my",
+    "s_cms",
+    "s_cg",
+    "s_ter"
+   ],
+   "toppings_and_crunch_size": "Same portion for Regular and Large."
+  }
+ },
+ "warm_bowls": {
+  "size": "One size only",
+  "base_options_g": {
+   "sushi": 300,
+   "brown": 300,
+   "slaw": 180,
+   "quinoa": 230
+  },
+  "base_rule": "Dishes with a base choice: one base only (default sushi rice). Dishes with fixed_base cannot change base.",
+  "dishes": [
+   {
+    "name": "Chicken Katsu",
+    "fixed_base": {
+     "ingredient": "sushi",
+     "grams": 300
+    },
+    "groups": [
+     {
+      "label": "Toppings",
+      "items": [
+       {
+        "ingredient": "slaw",
+        "portion": 60,
+        "removable": true
+       },
+       {
+        "ingredient": "coriander",
+        "portion": {
+         "count": 5,
+         "unit": "leaves",
+         "grams": 2,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "sesame",
+        "portion": {
+         "count": 3,
+         "unit": "shakes",
+         "grams": 2,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Proteins",
+      "items": [
+       {
+        "ingredient": "katsu",
+        "portion": {
+         "count": 1,
+         "unit": "piece",
+         "grams": 100,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Sauce",
+      "items": [
+       {
+        "ingredient": "curry",
+        "portion": 170,
+        "removable": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Gochujang Chicken",
+    "base_choice": true,
+    "default_base": "sushi",
+    "groups": [
+     {
+      "label": "Toppings",
+      "items": [
+       {
+        "ingredient": "jps",
+        "portion": 45,
+        "removable": true
+       },
+       {
+        "ingredient": "carrot",
+        "portion": 45,
+        "removable": true
+       },
+       {
+        "ingredient": "edamame",
+        "portion": 60,
+        "removable": true
+       },
+       {
+        "ingredient": "chilli",
+        "portion": {
+         "count": 7,
+         "unit": "rings",
+         "grams": 3.5,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "sesame",
+        "portion": {
+         "count": 3,
+         "unit": "shakes",
+         "grams": 2,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Proteins",
+      "items": [
+       {
+        "ingredient": "karaage",
+        "portion": {
+         "count": "6–7",
+         "unit": "pcs",
+         "grams": 140,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Sauce",
+      "items": [
+       {
+        "ingredient": "s_goch",
+        "portion": 70,
+        "removable": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Miso Salmon",
+    "base_choice": true,
+    "default_base": "sushi",
+    "groups": [
+     {
+      "label": "Toppings",
+      "items": [
+       {
+        "ingredient": "jps",
+        "portion": 45,
+        "removable": true
+       },
+       {
+        "ingredient": "carrot",
+        "portion": 45,
+        "removable": true
+       },
+       {
+        "ingredient": "edamame",
+        "portion": 60,
+        "removable": true
+       },
+       {
+        "ingredient": "sesame",
+        "portion": {
+         "count": 3,
+         "unit": "shakes",
+         "grams": 2,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Proteins",
+      "items": [
+       {
+        "ingredient": "misosalmon",
+        "portion": {
+         "count": 1,
+         "unit": "piece",
+         "grams": 140,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Sauce",
+      "items": [
+       {
+        "ingredient": "misosauce",
+        "portion": 60,
+        "removable": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Pumpkin Katsu",
+    "fixed_base": {
+     "ingredient": "sushi",
+     "grams": 300
+    },
+    "groups": [
+     {
+      "label": "Toppings",
+      "items": [
+       {
+        "ingredient": "slaw",
+        "portion": 60,
+        "removable": true
+       },
+       {
+        "ingredient": "coriander",
+        "portion": {
+         "count": 5,
+         "unit": "leaves",
+         "grams": 2,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "sesame",
+        "portion": {
+         "count": 3,
+         "unit": "shakes",
+         "grams": 2,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Proteins",
+      "items": [
+       {
+        "ingredient": "pumpkin",
+        "portion": {
+         "count": 2,
+         "unit": "pcs",
+         "grams": 120,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Sauce",
+      "items": [
+       {
+        "ingredient": "curry",
+        "portion": 170,
+        "removable": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "ramen": {
+  "size": "One size only",
+  "dishes": [
+   {
+    "name": "Paitan Chicken",
+    "groups": [
+     {
+      "label": "Noodles & broth",
+      "items": [
+       {
+        "ingredient": "noodles",
+        "portion": {
+         "count": 1,
+         "unit": "pack",
+         "grams": 160,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "paitan",
+        "portion": 450,
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Proteins",
+      "items": [
+       {
+        "ingredient": "chicken",
+        "portion": 60,
+        "removable": true
+       },
+       {
+        "ingredient": "mayak",
+        "portion": {
+         "count": 0.5,
+         "unit": "egg",
+         "grams": 30,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Toppings",
+      "items": [
+       {
+        "ingredient": "naruto",
+        "portion": {
+         "count": 2,
+         "unit": "slices",
+         "grams": 4,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "bokchoi",
+        "portion": 30,
+        "removable": true
+       },
+       {
+        "ingredient": "spring",
+        "portion": 15,
+        "removable": true
+       },
+       {
+        "ingredient": "coriander",
+        "portion": {
+         "count": 5,
+         "unit": "leaves",
+         "grams": 2,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "benishoga",
+        "portion": 10,
+        "removable": true
+       },
+       {
+        "ingredient": "sesame",
+        "portion": {
+         "count": 3,
+         "unit": "shakes",
+         "grams": 2,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "sushinori",
+        "portion": {
+         "count": 2,
+         "unit": "cuts",
+         "grams": 1,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Shoyu Paitan Beef",
+    "groups": [
+     {
+      "label": "Noodles & broth",
+      "items": [
+       {
+        "ingredient": "noodles",
+        "portion": {
+         "count": 1,
+         "unit": "pack",
+         "grams": 160,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "paitan",
+        "portion": 450,
+        "removable": true
+       },
+       {
+        "ingredient": "shoyu",
+        "portion": 30,
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Proteins",
+      "items": [
+       {
+        "ingredient": "beef",
+        "portion": 60,
+        "removable": true
+       },
+       {
+        "ingredient": "mayak",
+        "portion": {
+         "count": 0.5,
+         "unit": "egg",
+         "grams": 30,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Toppings",
+      "items": [
+       {
+        "ingredient": "naruto",
+        "portion": {
+         "count": 2,
+         "unit": "slices",
+         "grams": 4,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "bokchoi",
+        "portion": 30,
+        "removable": true
+       },
+       {
+        "ingredient": "spring",
+        "portion": 15,
+        "removable": true
+       },
+       {
+        "ingredient": "coriander",
+        "portion": {
+         "count": 5,
+         "unit": "leaves",
+         "grams": 2,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "benishoga",
+        "portion": 10,
+        "removable": true
+       },
+       {
+        "ingredient": "sesame",
+        "portion": {
+         "count": 3,
+         "unit": "shakes",
+         "grams": 2,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "sushinori",
+        "portion": {
+         "count": 2,
+         "unit": "cuts",
+         "grams": 1,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Shoyu Miso Tofu",
+    "groups": [
+     {
+      "label": "Noodles & broth",
+      "items": [
+       {
+        "ingredient": "noodles",
+        "portion": {
+         "count": 1,
+         "unit": "pack",
+         "grams": 160,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "misosoup",
+        "portion": 450,
+        "removable": true
+       },
+       {
+        "ingredient": "shoyu",
+        "portion": 30,
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Proteins",
+      "items": [
+       {
+        "ingredient": "tofu",
+        "portion": 80,
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Toppings",
+      "items": [
+       {
+        "ingredient": "bokchoi",
+        "portion": 30,
+        "removable": true
+       },
+       {
+        "ingredient": "edamame",
+        "portion": 30,
+        "removable": true
+       },
+       {
+        "ingredient": "spring",
+        "portion": 15,
+        "removable": true
+       },
+       {
+        "ingredient": "coriander",
+        "portion": {
+         "count": 5,
+         "unit": "leaves",
+         "grams": 2,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "benishoga",
+        "portion": 10,
+        "removable": true
+       },
+       {
+        "ingredient": "sesame",
+        "portion": {
+         "count": 3,
+         "unit": "shakes",
+         "grams": 2,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "sushinori",
+        "portion": {
+         "count": 2,
+         "unit": "cuts",
+         "grams": 1,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Gochujang Prawns",
+    "groups": [
+     {
+      "label": "Noodles & broth",
+      "items": [
+       {
+        "ingredient": "noodles",
+        "portion": {
+         "count": 1,
+         "unit": "pack",
+         "grams": 160,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "paitan",
+        "portion": 450,
+        "removable": true
+       },
+       {
+        "ingredient": "s_goch",
+        "portion": 30,
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Proteins",
+      "items": [
+       {
+        "ingredient": "bprawns",
+        "portion": {
+         "count": 6,
+         "unit": "pcs",
+         "grams": 82.5,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "mayak",
+        "portion": {
+         "count": 0.5,
+         "unit": "egg",
+         "grams": 30,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Toppings",
+      "items": [
+       {
+        "ingredient": "naruto",
+        "portion": {
+         "count": 2,
+         "unit": "slices",
+         "grams": 4,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "spring",
+        "portion": 15,
+        "removable": true
+       },
+       {
+        "ingredient": "coriander",
+        "portion": {
+         "count": 5,
+         "unit": "leaves",
+         "grams": 2,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "benishoga",
+        "portion": 10,
+        "removable": true
+       },
+       {
+        "ingredient": "sesame",
+        "portion": {
+         "count": 3,
+         "unit": "shakes",
+         "grams": 2,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "sushinori",
+        "portion": {
+         "count": 2,
+         "unit": "cuts",
+         "grams": 1,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Paitan Ramen Chicken Gyoza",
+    "groups": [
+     {
+      "label": "Noodles & broth",
+      "items": [
+       {
+        "ingredient": "noodles",
+        "portion": {
+         "count": 1,
+         "unit": "pack",
+         "grams": 160,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "paitan",
+        "portion": 450,
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Proteins",
+      "items": [
+       {
+        "ingredient": "gyoza",
+        "portion": {
+         "count": 4,
+         "unit": "pcs",
+         "grams": 80,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "mayak",
+        "portion": {
+         "count": 0.5,
+         "unit": "egg",
+         "grams": 30,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       }
+      ]
+     },
+     {
+      "label": "Toppings",
+      "items": [
+       {
+        "ingredient": "naruto",
+        "portion": {
+         "count": 2,
+         "unit": "slices",
+         "grams": 4,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "bokchoi",
+        "portion": 30,
+        "removable": true
+       },
+       {
+        "ingredient": "spring",
+        "portion": 15,
+        "removable": true
+       },
+       {
+        "ingredient": "coriander",
+        "portion": {
+         "count": 5,
+         "unit": "leaves",
+         "grams": 2,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "benishoga",
+        "portion": 10,
+        "removable": true
+       },
+       {
+        "ingredient": "sesame",
+        "portion": {
+         "count": 3,
+         "unit": "shakes",
+         "grams": 2,
+         "portion_is_estimate": false
+        },
+        "removable": true
+       },
+       {
+        "ingredient": "sushinori",
+        "portion": {
+         "count": 2,
+         "unit": "cuts",
+         "grams": 1,
+         "portion_is_estimate": true
+        },
+        "removable": true
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "sides": {
+  "dishes": [
+   {
+    "name": "Karaage Gochujang",
+    "items": [
+     {
+      "ingredient": "karaage",
+      "portion": 100
+     },
+     {
+      "ingredient": "s_goch",
+      "portion": 70
+     }
+    ]
+   },
+   {
+    "name": "Chicken Katsu",
+    "items": [
+     {
+      "ingredient": "katsu",
+      "portion": {
+       "count": 1,
+       "unit": "piece",
+       "grams": 100,
+       "portion_is_estimate": false
+      }
+     },
+     {
+      "ingredient": "curry",
+      "portion": 60
+     }
+    ]
+   },
+   {
+    "name": "Pumpkin Croquette",
+    "items": [
+     {
+      "ingredient": "pumpkin",
+      "portion": {
+       "count": 2,
+       "unit": "pcs",
+       "grams": 120,
+       "portion_is_estimate": false
+      }
+     },
+     {
+      "ingredient": "curry",
+      "portion": 60
+     }
+    ]
+   },
+   {
+    "name": "Crab Salad",
+    "items": [
+     {
+      "ingredient": "crab",
+      "portion": 120
+     }
+    ]
+   },
+   {
+    "name": "Smashed Avocado",
+    "items": [
+     {
+      "ingredient": "avocado",
+      "portion": 100
+     },
+     {
+      "ingredient": "chilli",
+      "portion": {
+       "count": 2,
+       "unit": "rings",
+       "grams": 1,
+       "portion_is_estimate": true
+      }
+     }
+    ]
+   },
+   {
+    "name": "Japanese Pickled Salad",
+    "items": [
+     {
+      "ingredient": "jps",
+      "portion": 120
+     },
+     {
+      "ingredient": "sesame",
+      "portion": {
+       "count": 3,
+       "unit": "shakes",
+       "grams": 2,
+       "portion_is_estimate": false
+      }
+     }
+    ]
+   },
+   {
+    "name": "Seaweed Salad",
+    "items": [
+     {
+      "ingredient": "seaweed",
+      "portion": 80
+     },
+     {
+      "ingredient": "wakame",
+      "portion": 40
+     },
+     {
+      "ingredient": "sesame",
+      "portion": {
+       "count": 3,
+       "unit": "shakes",
+       "grams": 2,
+       "portion_is_estimate": false
+      }
+     }
+    ]
+   },
+   {
+    "name": "Edamame",
+    "items": [
+     {
+      "ingredient": "edapod",
+      "portion": 120
+     },
+     {
+      "ingredient": "maldon",
+      "portion": {
+       "count": 1,
+       "unit": "pinch",
+       "grams": 1,
+       "portion_is_estimate": false
+      }
+     }
+    ]
+   },
+   {
+    "name": "Pickled Ginger",
+    "items": [
+     {
+      "ingredient": "ginger",
+      "portion": 80
+     }
+    ]
+   },
+   {
+    "name": "Chicken Gyoza",
+    "items": [
+     {
+      "ingredient": "gyoza",
+      "portion": {
+       "count": 5,
+       "unit": "pcs",
+       "grams": 100,
+       "portion_is_estimate": false
+      }
+     },
+     {
+      "ingredient": "spring",
+      "portion": 10
+     },
+     {
+      "ingredient": "s_ter",
+      "portion": 5
+     }
+    ]
+   },
+   {
+    "name": "Ebi Gyoza",
+    "items": [
+     {
+      "ingredient": "ebigyoza",
+      "portion": {
+       "count": 5,
+       "unit": "pcs",
+       "grams": 125,
+       "portion_is_estimate": false
+      }
+     },
+     {
+      "ingredient": "spring",
+      "portion": 10
+     },
+     {
+      "ingredient": "sesame",
+      "portion": 2
+     }
+    ]
+   },
+   {
+    "name": "Chicken Teriyaki Skewer",
+    "items": [
+     {
+      "ingredient": "sushi",
+      "portion": 150
+     },
+     {
+      "ingredient": "yakitori",
+      "portion": {
+       "count": 2,
+       "unit": "skewers",
+       "grams": 80,
+       "portion_is_estimate": false
+      }
+     },
+     {
+      "ingredient": "s_ter",
+      "portion": 60
+     },
+     {
+      "ingredient": "sesame",
+      "portion": {
+       "count": 3,
+       "unit": "shakes",
+       "grams": 2,
+       "portion_is_estimate": false
+      }
+     }
+    ]
+   },
+   {
+    "name": "Plain Sushi Rice",
+    "items": [
+     {
+      "ingredient": "sushi",
+      "portion": 300
+     }
+    ]
+   },
+   {
+    "name": "Tsukune Teriyaki Skewer",
+    "items": [
+     {
+      "ingredient": "sushi",
+      "portion": 150
+     },
+     {
+      "ingredient": "tsukune",
+      "portion": {
+       "count": 2,
+       "unit": "skewers",
+       "grams": 80,
+       "portion_is_estimate": false
+      }
+     },
+     {
+      "ingredient": "s_ter",
+      "portion": 60
+     },
+     {
+      "ingredient": "sesame",
+      "portion": {
+       "count": 3,
+       "unit": "shakes",
+       "grams": 2,
+       "portion_is_estimate": false
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "sushi_sets": {
+  "rule": "Not customisable. Roll recipes are per whole roll; a roll is cut into 9 pieces, so a set with n roll pieces uses n/9 of the roll recipe. Nigiri and gunkan recipes are per piece.",
+  "rolls_per_whole_roll_g": {
+   "sa": [
+    {
+     "ingredient": "sushinori",
+     "grams": 2.5
+    },
+    {
+     "ingredient": "hsrice",
+     "grams": 110
+    },
+    {
+     "ingredient": "masago",
+     "grams": 30
+    },
+    {
+     "ingredient": "sesame",
+     "grams": 5
+    },
+    {
+     "ingredient": "salmon",
+     "grams": 35
+    },
+    {
+     "ingredient": "avo",
+     "grams": 30
+    }
+   ],
+   "saNoAvo": [
+    {
+     "ingredient": "sushinori",
+     "grams": 2.5
+    },
+    {
+     "ingredient": "hsrice",
+     "grams": 110
+    },
+    {
+     "ingredient": "masago",
+     "grams": 30
+    },
+    {
+     "ingredient": "sesame",
+     "grams": 5
+    },
+    {
+     "ingredient": "salmon",
+     "grams": 35
+    }
+   ],
+   "caliP": [
+    {
+     "ingredient": "sushinori",
+     "grams": 2.5
+    },
+    {
+     "ingredient": "hsrice",
+     "grams": 110
+    },
+    {
+     "ingredient": "masago",
+     "grams": 30
+    },
+    {
+     "ingredient": "crabmix",
+     "grams": 35
+    },
+    {
+     "ingredient": "avo",
+     "grams": 30
+    }
+   ],
+   "caliE": [
+    {
+     "ingredient": "sushinori",
+     "grams": 2.5
+    },
+    {
+     "ingredient": "hsrice",
+     "grams": 110
+    },
+    {
+     "ingredient": "masago",
+     "grams": 5
+    },
+    {
+     "ingredient": "crabmix",
+     "grams": 35
+    },
+    {
+     "ingredient": "avo",
+     "grams": 30
+    }
+   ],
+   "avomaki": [
+    {
+     "ingredient": "sushinori",
+     "grams": 1.25
+    },
+    {
+     "ingredient": "sushi",
+     "grams": 80
+    },
+    {
+     "ingredient": "avo",
+     "grams": 30
+    }
+   ],
+   "smaki": [
+    {
+     "ingredient": "sushinori",
+     "grams": 1.25
+    },
+    {
+     "ingredient": "sushi",
+     "grams": 80
+    },
+    {
+     "ingredient": "salmon",
+     "grams": 15
+    }
+   ],
+   "crispy": [
+    {
+     "ingredient": "sushinori",
+     "grams": 2.5
+    },
+    {
+     "ingredient": "hsrice",
+     "grams": 110
+    },
+    {
+     "ingredient": "sesame",
+     "grams": 5
+    },
+    {
+     "ingredient": "ebifry",
+     "grams": 60
+    },
+    {
+     "ingredient": "avo",
+     "grams": 20
+    },
+    {
+     "ingredient": "kewpie",
+     "grams": 5
+    },
+    {
+     "ingredient": "eelsauce",
+     "grams": 5
+    }
+   ],
+   "spicy": [
+    {
+     "ingredient": "sushinori",
+     "grams": 2.5
+    },
+    {
+     "ingredient": "hsrice",
+     "grams": 110
+    },
+    {
+     "ingredient": "masago",
+     "grams": 5
+    },
+    {
+     "ingredient": "sesame",
+     "grams": 5
+    },
+    {
+     "ingredient": "spicysalmon",
+     "grams": 30
+    },
+    {
+     "ingredient": "panko",
+     "grams": 5
+    }
+   ]
+  },
+  "pieces_per_piece_g": {
+   "nigiri": [
+    {
+     "ingredient": "sushi",
+     "grams": 20
+    },
+    {
+     "ingredient": "salmon",
+     "grams": 10
+    }
+   ],
+   "aburi2": [
+    {
+     "ingredient": "sushi",
+     "grams": 20
+    },
+    {
+     "ingredient": "salmon",
+     "grams": 10
+    },
+    {
+     "ingredient": "yuzukosho",
+     "grams": 2
+    },
+    {
+     "ingredient": "sushinori",
+     "grams": 0.36
+    }
+   ],
+   "aburi3": [
+    {
+     "ingredient": "sushi",
+     "grams": 20
+    },
+    {
+     "ingredient": "salmon",
+     "grams": 10
+    },
+    {
+     "ingredient": "yuzukosho",
+     "grams": 3
+    }
+   ],
+   "eelE": [
+    {
+     "ingredient": "sushi",
+     "grams": 20
+    },
+    {
+     "ingredient": "eel",
+     "grams": 8
+    },
+    {
+     "ingredient": "sushinori",
+     "grams": 0.36
+    },
+    {
+     "ingredient": "eelsauce",
+     "grams": 2
+    },
+    {
+     "ingredient": "sesame",
+     "grams": 0.5
+    }
+   ],
+   "eelN": [
+    {
+     "ingredient": "sushi",
+     "grams": 20
+    },
+    {
+     "ingredient": "eel",
+     "grams": 8
+    }
+   ],
+   "prawn": [
+    {
+     "ingredient": "sushi",
+     "grams": 20
+    },
+    {
+     "ingredient": "ebi",
+     "grams": 8
+    }
+   ],
+   "gunkan": [
+    {
+     "ingredient": "sushinori",
+     "grams": 0.36
+    },
+    {
+     "ingredient": "sushi",
+     "grams": 20
+    },
+    {
+     "ingredient": "spicysalmon",
+     "grams": 30
+    }
+   ]
+  },
+  "sets": [
+   {
+    "name": "Cali Eel Set",
+    "contents": [
+     {
+      "component": "caliE",
+      "pieces": 4,
+      "menu_name": "California rolls"
+     },
+     {
+      "component": "avomaki",
+      "pieces": 4,
+      "menu_name": "avocado maki"
+     },
+     {
+      "component": "eelE",
+      "pieces": 2,
+      "menu_name": "eel nigiri"
+     }
+    ]
+   },
+   {
+    "name": "Cali Nigiri Set",
+    "contents": [
+     {
+      "component": "eelN",
+      "pieces": 3,
+      "menu_name": "eel nigiri"
+     },
+     {
+      "component": "aburi2",
+      "pieces": 3,
+      "menu_name": "salmon aburi"
+     }
+    ]
+   },
+   {
+    "name": "Cali Prawn Set",
+    "contents": [
+     {
+      "component": "caliP",
+      "pieces": 4,
+      "menu_name": "California rolls"
+     },
+     {
+      "component": "avomaki",
+      "pieces": 4,
+      "menu_name": "avocado maki"
+     },
+     {
+      "component": "prawn",
+      "pieces": 2,
+      "menu_name": "boiled prawn nigiri"
+     }
+    ]
+   },
+   {
+    "name": "Crispy Prawn Set",
+    "contents": [
+     {
+      "component": "crispy",
+      "pieces": 6,
+      "menu_name": "crispy prawn rolls"
+     },
+     {
+      "component": "prawn",
+      "pieces": 3,
+      "menu_name": "boiled prawn nigiri"
+     }
+    ]
+   },
+   {
+    "name": "Nigiri Mix Set",
+    "contents": [
+     {
+      "component": "nigiri",
+      "pieces": 3,
+      "menu_name": "salmon nigiri"
+     },
+     {
+      "component": "aburi3",
+      "pieces": 3,
+      "menu_name": "salmon aburi"
+     }
+    ]
+   },
+   {
+    "name": "Salmon Festival",
+    "contents": [
+     {
+      "component": "saNoAvo",
+      "pieces": 6,
+      "menu_name": "salmon avocado"
+     },
+     {
+      "component": "nigiri",
+      "pieces": 5,
+      "menu_name": "salmon nigiri"
+     }
+    ]
+   },
+   {
+    "name": "Salmon Light",
+    "contents": [
+     {
+      "component": "saNoAvo",
+      "pieces": 4,
+      "menu_name": "salmon avocado"
+     },
+     {
+      "component": "nigiri",
+      "pieces": 2,
+      "menu_name": "salmon nigiri"
+     }
+    ]
+   },
+   {
+    "name": "Salmon Set",
+    "contents": [
+     {
+      "component": "nigiri",
+      "pieces": 3,
+      "menu_name": "salmon nigiri"
+     },
+     {
+      "component": "sa",
+      "pieces": 4,
+      "menu_name": "salmon avocado"
+     },
+     {
+      "component": "smaki",
+      "pieces": 3,
+      "menu_name": "salmon maki"
+     }
+    ]
+   },
+   {
+    "name": "Spicy Salmon Set",
+    "contents": [
+     {
+      "component": "spicy",
+      "pieces": 6,
+      "menu_name": "avocado cucumber"
+     },
+     {
+      "component": "nigiri",
+      "pieces": 2,
+      "menu_name": "salmon nigiri"
+     },
+     {
+      "component": "smaki",
+      "pieces": 4,
+      "menu_name": "salmon maki"
+     },
+     {
+      "component": "gunkan",
+      "pieces": 2,
+      "menu_name": "spicy salmon gunkan"
+     }
+    ]
+   }
+  ]
+ }
+}
