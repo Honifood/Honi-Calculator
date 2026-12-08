@@ -201,6 +201,8 @@ const SIG=[
  {n:'Swicy Prawns',fixed:1,base:'sushi',p:[['prawns',est('pcs',6,45),est('pcs',10,75)]],t:[['tortilla',est('pcs',7,21),est('pcs',7,21)],['mango',60,60],['avocado',45,45],['rcab',45,45],['pcuc',40,60],['masago',5,5],['furikake',est('shakes',2,1.3),est('shakes',2,1.3)]],s:'s_cms'}
 ];
 const PROT=['salmon','tuna','prawns','tofu','chicken','crab'];
+/* a protein added to a signature bowl gets the signature protein portion: 60 g Regular / 90 g Large (prawns 6 / 10 pieces) */
+const SIGP=(k,z)=>k==='prawns'?(z?est('pcs',10,75,1):est('pcs',6,45,1)):(z?90:60);
 const SCOOP={salmon:30,tuna:30,prawns:est('pcs',4,30,1),tofu:30,chicken:30,crab:30};
 const TOP=[['pcuc',60],['seaweed',60],['masago',5],['broccoli',60],['ginger',30],['carrot',45],['avocado',45],['spring',15],['jps',45],['bokchoi',30],['edamame',60],['coriander',2],['rcab',45],['chilli',CR(7)],['mango',60],['pineapple',30],['sweetcorn',30]];
 const CRUNCH=[['furikake',est('shakes',2,1.3)],['nori',2],['seeds',10],['conion',12],['sesame',SH]];
@@ -242,29 +244,31 @@ const OTHER={
 /* G&G sushi: Head of Food step-by-step (GG_final). Roll lines are per whole roll; a roll is cut into 9 pieces (Fourth servings), so n pieces = n/9 of the roll. Nigiri and gunkan lines are per piece. */
 const ROLL={
  sa:[['sushinori',2.5],['hsrice',110],['masago',30],['sesame',5],['salmon',35],['avo',30]],
+ saNoAvo:[['sushinori',2.5],['hsrice',110],['masago',30],['sesame',5],['salmon',35]],
  caliP:[['sushinori',2.5],['hsrice',110],['masago',30],['crabmix',35],['avo',30]],
  caliE:[['sushinori',2.5],['hsrice',110],['masago',5],['crabmix',35],['avo',30]],
  avomaki:[['sushinori',1.25],['sushi',80],['avo',30]],
  smaki:[['sushinori',1.25],['sushi',80],['salmon',15]],
  crispy:[['sushinori',2.5],['hsrice',110],['sesame',5],['ebifry',60],['avo',20],['kewpie',5],['eelsauce',5]],
- spicy:[['sushinori',2.5],['hsrice',110],['masago',5],['sesame',5],['spicysalmon',30],['panko',5],['avo',30],['cucumber',30]]};
+ spicy:[['sushinori',2.5],['hsrice',110],['masago',5],['sesame',5],['spicysalmon',30],['panko',5]]};
 const PIECE={
  nigiri:[['sushi',20],['salmon',10]],
  aburi2:[['sushi',20],['salmon',10],['yuzukosho',2],['sushinori',.36]],
  aburi3:[['sushi',20],['salmon',10],['yuzukosho',3]],
- eel:[['sushi',20],['eel',8],['sushinori',.3],['eelsauce',4],['sesame',2]],
+ eelE:[['sushi',20],['eel',8],['sushinori',.36],['eelsauce',2],['sesame',.5]],
+ eelN:[['sushi',20],['eel',8]],
  prawn:[['sushi',20],['ebi',6.7]],
  gunkan:[['sushinori',.36],['sushi',20],['spicysalmon',30]]};
 const SETS=[
- ['Cali Eel Set',[['caliE',4,'California rolls'],['avomaki',4,'avocado maki'],['eel',2,'eel nigiri']]],
- ['Cali Nigiri Set',[['eel',3,'eel nigiri'],['aburi2',3,'salmon aburi']]],
+ ['Cali Eel Set',[['caliE',4,'California rolls'],['avomaki',4,'avocado maki'],['eelE',2,'eel nigiri']]],
+ ['Cali Nigiri Set',[['eelN',3,'eel nigiri'],['aburi2',3,'salmon aburi']]],
  ['Cali Prawn Set',[['caliP',4,'California rolls'],['avomaki',4,'avocado maki'],['prawn',2,'boiled prawn nigiri']]],
  ['Crispy Prawn Set',[['crispy',6,'crispy prawn rolls'],['prawn',3,'boiled prawn nigiri']]],
  ['Nigiri Mix Set',[['nigiri',3,'salmon nigiri'],['aburi3',3,'salmon aburi']]],
- ['Salmon Festival',[['sa',6,'salmon avocado'],['nigiri',5,'salmon nigiri']]],
- ['Salmon Light',[['sa',4,'salmon avocado'],['nigiri',2,'salmon nigiri']]],
+ ['Salmon Festival',[['saNoAvo',6,'salmon avocado'],['nigiri',5,'salmon nigiri']]],
+ ['Salmon Light',[['saNoAvo',4,'salmon avocado'],['nigiri',2,'salmon nigiri']]],
  ['Salmon Set',[['nigiri',3,'salmon nigiri'],['sa',4,'salmon avocado'],['smaki',3,'salmon maki']]],
- ['Spicy Salmon Set',[['spicy',6,'avocado cucumber (spicy salmon)'],['nigiri',2,'salmon nigiri'],['smaki',4,'salmon maki'],['gunkan',2,'spicy salmon gunkan']]]];
+ ['Spicy Salmon Set',[['spicy',6,'avocado cucumber'],['nigiri',2,'salmon nigiri'],['smaki',4,'salmon maki'],['gunkan',2,'spicy salmon gunkan']]]];
 OTHER.sushi.dishes=SETS.map(([n,parts])=>({n,desc:parts.map(p=>p[1]+' pcs '+p[2]).join(' · '),i:parts.flatMap(([k,c])=>ROLL[k]?ROLL[k].map(([ing,g])=>[ing,g*c/9]):PIECE[k].map(([ing,g])=>[ing,g*c]))}));
 
 const BN={sushi:'Sushi rice',brown:'Brown rice',slaw:'Veg slaw',quinoa:'Quinoa',tortilla:'Tortilla chips',leaves:'Mixed leaves'};
@@ -291,7 +295,7 @@ function sigLines(){const s=S.sig,d=SIG[s.i],z=s.z,L=[];
  const rb=d.fixed?true:s.bases.some(b=>RICE.includes(b));
  if(rb&&s.dress)L.push(['dressing',25]);
  d.p.forEach(([k,r,l])=>{if(s.prot.has(k))add(L,k,z?l:r)});
- PROT.forEach(k=>{if(s.prot.has(k)&&!d.p.some(x=>x[0]===k))add(L,k,SCOOP[k])});
+ PROT.forEach(k=>{if(s.prot.has(k)&&!d.p.some(x=>x[0]===k))add(L,k,SIGP(k,z))});
  d.t.forEach(([k,r,l])=>{if(s.top.has(k))add(L,k,z?l:r)});
  [...TOP,...CRUNCH].forEach(([k,p])=>{if(s.top.has(k)&&!d.t.some(x=>x[0]===k))add(L,k,p)});
  if(s.sauce)L.push([d.s,z?60:30]);
@@ -342,7 +346,7 @@ function renderControls(){const c=document.getElementById('controls');
  if(OTHER[S.cat]){othControls(c)}else if(S.cat==='sig'){const s=S.sig,d=SIG[s.i],z=s.z;
   const topKeys=[...d.t.map(x=>x[0]),...[...TOP,...CRUNCH].map(x=>x[0]).filter(k=>!d.t.some(x=>x[0]===k))];
   const tp=k=>{const r=d.t.find(x=>x[0]===k);const p=r?r[1+z]:([...TOP,...CRUNCH].find(x=>x[0]===k)||[])[1];return qtxt(p)};
-  const pp=k=>{const r=d.p.find(x=>x[0]===k);return qtxt(r?r[1+z]:SCOOP[k])};
+  const pp=k=>{const r=d.p.find(x=>x[0]===k);return qtxt(r?r[1+z]:SIGP(k,z))};
   c.innerHTML=`<p class="lbl">Bowl</p><select id="bowl" aria-label="Bowl">${SIG.map((x,i)=>`<option value="${i}" ${i===s.i?'selected':''}>${esc(x.n)}</option>`).join('')}</select>${pills(z)}
   ${acc('bases','Bases',basesBody(s,z,d.fixed))}
   ${acc('prot','Proteins',`<div class="opts">${PROT.map(k=>cb('prot',k,I[k].n,s.prot.has(k),pp(k))).join('')}</div>`)}
