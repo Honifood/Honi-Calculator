@@ -106,7 +106,7 @@ details.int summary{cursor:pointer;color:var(--mut);min-height:32px}
    <h3>Recipes and portions</h3>
    <p>Every dish is built from our own recipes in Fourth, our recipe management system: the weight of each ingredient, our batch recipes for rice, sauces, dressings and pickles, and their cooked yields. Dishes follow our current Honi Poke menu and our Grab &amp; Go sushi range. Every portion has been reviewed and approved by our Head of Food.</p>
    <h3>Nutrition values</h3>
-   <p>Each ingredient uses the nutrition specification from its supplier (True World, Tazaki and Yutaka, Leathams, Worldwide Catering and Fresh Union), matched by product code. Where an ingredient has no supplier nutrition specification, we use standard UK reference values. Batch recipes are calculated from the specifications of their ingredients and their cooked yield.</p>
+   <p>Each ingredient uses the nutrition specification from its supplier, matched by product code. Where an ingredient has no supplier nutrition specification, we use standard UK reference values. Batch recipes are calculated from the specifications of their ingredients and their cooked yield.</p>
    <h3>How it has been checked</h3>
    <ol>
     <li>Every ingredient in our recipes was matched to the supplier product and specification it comes from.</li>
@@ -116,97 +116,14 @@ details.int summary{cursor:pointer;color:var(--mut);min-height:32px}
     <li>Recipes, portions and sources were reviewed and approved by our Head of Food, December 2026.</li>
    </ol>
    <h3>How we calculate</h3>
-   <p>Values are per portion, worked out from the grams of each ingredient. Energy is the sum of each ingredient's declared energy. Values are rounded following UK nutrition labelling guidance.</p>
-   <details class="int"><summary>Ingredient data</summary><div id="data"></div></details>
+   <p>Values are per portion as served. Energy is the sum of each ingredient's declared energy. Values are rounded following UK nutrition labelling guidance.</p>
   </section>
 </main>
 
 <script>
 {
 /*DATA*/
-const est=(u,q,g)=>({u,q,g,ok:1});
-const SH=est('shakes',3,2,1), CR=q=>est('rings',q,q*.5);
-const BASES={sushi:[200,300],brown:[200,300],slaw:[120,180],quinoa:[180,230],tortilla:[70,100],leaves:[40,60]};
-const RICE=['sushi','brown','quinoa'];
-const SIG=[
- {n:'Honi Salmon',base:'sushi',p:[['salmon',60,90]],t:[['edamame',30,60],['mango',60,60],['spring',8,15],['pcuc',40,60],['avocado',45,45],['conion',6,12],['sesame',SH,SH]],s:'s_cg'},
- {n:'Ahi Tuna',base:'sushi',p:[['tuna',60,90]],t:[['edamame',30,60],['chilli',CR(4),CR(7)],['spring',8,15],['pcuc',40,60],['avocado',45,45],['conion',6,12],['sesame',SH,SH]],s:'s_ss'},
- {n:'Sriracha Mayo Salmon',base:'sushi',p:[['salmon',60,90]],t:[['seaweed',60,60],['mango',60,60],['spring',8,15],['sesame',SH,SH]],s:'s_cms'},
- {n:'Avocado & Mango',base:'sushi',p:[],t:[['edamame',30,60],['seaweed',40,60],['mango',60,60],['avocado',45,90],['spring',8,15],['chilli',CR(4),CR(7)],['sesame',SH,SH]],s:'s_ss'},
- {n:'Tofu Teriyaki',base:'sushi',p:[['tofu',60,90]],t:[['edamame',30,60],['mango',60,60],['pcuc',40,60],['chilli',CR(4),CR(7)],['spring',8,15],['sesame',SH,SH]],s:'s_ter'},
- {n:'Teriyaki Chicken',base:'sushi',p:[['chicken',60,90]],t:[['edamame',30,60],['broccoli',40,60],['spring',8,15],['sesame',SH,SH]],s:'s_ter'},
- {n:'Swicy Prawns',fixed:1,base:'sushi',p:[['prawns',est('pcs',6,45),est('pcs',10,75)]],t:[['tortilla',est('pcs',7,21),est('pcs',7,21)],['mango',60,60],['avocado',45,45],['rcab',45,45],['pcuc',40,60],['masago',5,5],['furikake',est('shakes',2,1.3),est('shakes',2,1.3)]],s:'s_cms'}
-];
-const PROT=['salmon','tuna','prawns','tofu','chicken','crab'];
-/* a protein added to a signature bowl gets the signature protein portion: 60 g Regular / 90 g Large (prawns 6 / 10 pieces) */
-const SIGP=(k,z)=>k==='prawns'?(z?est('pcs',10,75,1):est('pcs',6,45,1)):(z?90:60);
-const SCOOP={salmon:30,tuna:30,prawns:est('pcs',4,30,1),tofu:30,chicken:30,crab:30};
-const TOP=[['pcuc',60],['seaweed',60],['masago',5],['broccoli',60],['ginger',30],['carrot',45],['avocado',45],['spring',15],['jps',45],['bokchoi',30],['edamame',60],['coriander',2],['rcab',45],['chilli',CR(7)],['mango',60],['pineapple',30],['sweetcorn',30]];
-const CRUNCH=[['furikake',est('shakes',2,1.3)],['nori',2],['seeds',10],['conion',12],['sesame',SH]];
-const SAUCES=['s_wm','s_ss','s_my','s_cms','s_cg','s_ter'];
-
-/* ---------- warm bowls, ramen, sides, sushi ---------- */
-const PC=(q,g,u)=>est(u||'pcs',q,g,1);
-const COR=est('leaves',5,2), NORI=est('cuts',2,1);
-const WB={sushi:300,brown:300,slaw:180,quinoa:230};
-const OTHER={
- warm:{label:'Bowl',dishes:[
-  {n:'Chicken Katsu',fixedBase:['sushi',300],g:[['Toppings',[['slaw',60],['coriander',COR],['sesame',SH]]],['Proteins',[['katsu',PC(1,100,'piece')]]],['Sauce',[['curry',170]]]]},
-  {n:'Gochujang Chicken',base:'sushi',g:[['Toppings',[['jps',45],['carrot',45],['edamame',60],['chilli',CR(7)],['sesame',SH]]],['Proteins',[['karaage',est('pcs','6–7',140,1)]]],['Sauce',[['s_goch',70]]]]},
-  {n:'Miso Salmon',base:'sushi',g:[['Toppings',[['jps',45],['carrot',45],['edamame',60],['sesame',SH]]],['Proteins',[['misosalmon',PC(1,140,'piece')]]],['Sauce',[['misosauce',60]]]]},
-  {n:'Pumpkin Katsu',fixedBase:['sushi',300],g:[['Toppings',[['slaw',60],['coriander',COR],['sesame',SH]]],['Proteins',[['pumpkin',PC(2,120)]]],['Sauce',[['curry',170]]]]}]},
- ramen:{label:'Ramen',dishes:[
-  {n:'Paitan Chicken',g:[['Noodles & broth',[['noodles',PC(1,160,'pack')],['paitan',450]]],['Proteins',[['chicken',60],['mayak',PC(.5,30,'egg')]]],['Toppings',[['naruto',PC(2,4,'slices')],['bokchoi',30],['spring',15],['coriander',COR],['benishoga',10],['sesame',SH],['sushinori',NORI]]]]},
-  {n:'Shoyu Paitan Beef',g:[['Noodles & broth',[['noodles',PC(1,160,'pack')],['paitan',450],['shoyu',30]]],['Proteins',[['beef',60],['mayak',PC(.5,30,'egg')]]],['Toppings',[['naruto',PC(2,4,'slices')],['bokchoi',30],['spring',15],['coriander',COR],['benishoga',10],['sesame',SH],['sushinori',NORI]]]]},
-  {n:'Shoyu Miso Tofu',g:[['Noodles & broth',[['noodles',PC(1,160,'pack')],['misosoup',450],['shoyu',30]]],['Proteins',[['tofu',80]]],['Toppings',[['bokchoi',30],['edamame',30],['spring',15],['coriander',COR],['benishoga',10],['sesame',SH],['sushinori',NORI]]]]},
-  {n:'Gochujang Prawns',g:[['Noodles & broth',[['noodles',PC(1,160,'pack')],['paitan',450],['s_goch',30]]],['Proteins',[['bprawns',PC(6,82.5)],['mayak',PC(.5,30,'egg')]]],['Toppings',[['naruto',PC(2,4,'slices')],['spring',15],['coriander',COR],['benishoga',10],['sesame',SH],['sushinori',NORI]]]]},
-  {n:'Paitan Ramen Chicken Gyoza',g:[['Noodles & broth',[['noodles',PC(1,160,'pack')],['paitan',450]]],['Proteins',[['gyoza',PC(4,80)],['mayak',PC(.5,30,'egg')]]],['Toppings',[['naruto',PC(2,4,'slices')],['bokchoi',30],['spring',15],['coriander',COR],['benishoga',10],['sesame',SH],['sushinori',NORI]]]]}]},
- sides:{label:'Side',dishes:[
-  {n:'Karaage Gochujang',i:[['karaage',100],['s_goch',70]]},
-  {n:'Chicken Katsu',i:[['katsu',PC(1,100,'piece')],['curry',60]]},
-  {n:'Pumpkin Croquette',i:[['pumpkin',PC(2,120)],['curry',60]]},
-  {n:'Crab Salad',i:[['crab',120]]},
-  {n:'Smashed Avocado',i:[['avocado',100],['chilli',CR(2)]]},
-  {n:'Japanese Pickled Salad',i:[['jps',120],['sesame',SH]]},
-  {n:'Seaweed Salad',i:[['seaweed',80],['wakame',40],['sesame',SH]]},
-  {n:'Pickled Ginger',i:[['ginger',80]]},
-  {n:'Chicken Gyoza',i:[['gyoza',PC(4,80)],['spring',10],['s_ter',5]]},
-  {n:'Ebi Gyoza',i:[['ebigyoza',PC(4,100)],['spring',10],['sesame',2]]},
-  {n:'Chicken Teriyaki Skewer',i:[['sushi',150],['yakitori',PC(2,80,'skewers')],['s_ter',60],['sesame',SH]]},
-  {n:'Plain Sushi Rice',i:[['sushi',300]]},
-  {n:'Tsukune Teriyaki Skewer',i:[['sushi',150],['tsukune',PC(2,80,'skewers')],['s_ter',60],['sesame',SH]]}]},
- sushi:{label:'Sushi item',dishes:[]}
-};
-/* G&G sushi: Head of Food step-by-step (GG_final). Roll lines are per whole roll; a roll is cut into 9 pieces (Fourth servings), so n pieces = n/9 of the roll. Nigiri and gunkan lines are per piece. */
-const ROLL={
- sa:[['sushinori',2.5],['hsrice',110],['masago',30],['sesame',5],['salmon',35],['avo',30]],
- caliP:[['sushinori',2.5],['hsrice',110],['masago',30],['crabmix',35],['avo',30]],
- caliE:[['sushinori',2.5],['hsrice',110],['masago',5],['crabmix',35],['avo',30]],
- avomaki:[['sushinori',1.25],['sushi',80],['avo',30]],
- smaki:[['sushinori',1.25],['sushi',80],['salmon',15]],
- crispy:[['sushinori',2.5],['hsrice',110],['sesame',5],['ebifry',60],['avo',20],['kewpie',5],['eelsauce',5]],
- spicy:[['sushinori',2.5],['hsrice',110],['masago',5],['sesame',5],['spicysalmon',30],['panko',5],['avo',30],['cucumber',30]]};
-const PIECE={
- nigiri:[['sushi',20],['salmon',10]],
- aburi2:[['sushi',20],['salmon',10],['yuzukosho',2],['sushinori',.36]],
- aburi3:[['sushi',20],['salmon',10],['yuzukosho',3]],
- eelE:[['sushi',20],['eel',8],['sushinori',.36],['eelsauce',2],['sesame',.5]],
- eelN:[['sushi',20],['eel',8]],
- prawn:[['sushi',20],['ebi',8]],
- gunkan:[['sushinori',.36],['sushi',20],['spicysalmon',30]]};
-const SETS=[
- ['Cali Eel Set',[['caliE',4,'California rolls'],['avomaki',4,'avocado maki'],['eelE',2,'eel nigiri']]],
- ['Cali Nigiri Set',[['eelN',3,'eel nigiri'],['aburi2',3,'salmon aburi']]],
- ['Cali Prawn Set',[['caliP',4,'California rolls'],['avomaki',4,'avocado maki'],['prawn',2,'boiled prawn nigiri']]],
- ['Crispy Prawn Set',[['crispy',6,'crispy prawn rolls'],['prawn',3,'boiled prawn nigiri']]],
- ['Nigiri Mix Set',[['nigiri',3,'salmon nigiri'],['aburi3',3,'salmon aburi']]],
- ['Salmon Festival',[['sa',6,'salmon avocado'],['nigiri',5,'salmon nigiri']]],
- ['Salmon Light',[['sa',4,'salmon avocado'],['nigiri',2,'salmon nigiri']]],
- ['Salmon Set',[['nigiri',3,'salmon nigiri'],['sa',4,'salmon avocado'],['smaki',3,'salmon maki']]],
- ['Spicy Salmon Set',[['spicy',6,'avocado cucumber'],['nigiri',2,'salmon nigiri'],['smaki',4,'salmon maki'],['gunkan',2,'spicy salmon gunkan']]]];
-OTHER.sushi.dishes=SETS.map(([n,parts])=>({n,desc:parts.map(p=>p[1]+' pcs '+p[2]).join(' · '),i:parts.flatMap(([k,c])=>ROLL[k]?ROLL[k].map(([ing,g])=>[ing,g*c/9]):PIECE[k].map(([ing,g])=>[ing,g*c]))}));
-
-const BN={sushi:'Sushi rice',brown:'Brown rice',slaw:'Veg slaw',quinoa:'Quinoa',tortilla:'Tortilla chips',leaves:'Mixed leaves'};
+const sc=(p,f)=>({v:p.v.map(x=>x*f),q:p.q,u:p.u});
 
 /* ---------- state ---------- */
 const S={cat:'sig',open:{bases:false,prot:false,top:false,sauce:false,crunch:false,ing:false},
@@ -217,36 +134,33 @@ function loadSig(i){const d=SIG[i],s=S.sig;s.i=i;s.bases=[d.base];s.dress=true;s
 loadSig(0);
 
 /* ---------- maths ---------- */
-const g=p=>typeof p==='number'?p:p.g;
 const r1=x=>Math.round(x*10)/10;
-const qtxt=p=>typeof p==='number'?r1(p)+' g':p.q+' '+p.u+(p.g!=null?' ('+(Math.round(p.g*10)/10)+' g)':'');
+const qtxt=p=>p&&p.q!=null?p.q+' '+p.u:'';
 function baseLines(bases,z){const L=[];const half=bases.length===2;
- bases.forEach(b=>{const w=BASES[b][z]*(half?.5:1);L.push([b,w])});
+ bases.forEach(b=>{L.push([b,half?sc(BASES[b][z],.5):BASES[b][z]])});
  return L}
 function add(L,k,p){const i=L.findIndex(x=>x[0]===k);if(i<0){L.push([k,p]);return}
- const o=L[i][1];if(typeof o==='number'&&typeof p==='number')L[i][1]=o+p;else{const a=typeof o==='number'?{u:'g',q:o,g:o}:o,b=typeof p==='number'?{u:'g',q:p,g:p}:p;L[i][1]={u:a.u===b.u?a.u:'mixed',q:a.q+b.q,g:(a.g??0)+(b.g??0),ok:a.ok&&b.ok}}}
+ const o=L[i][1],same=o.u!=null&&o.u===p.u&&typeof o.q==='number'&&typeof p.q==='number';L[i][1]={v:o.v.map((x,j)=>x+p.v[j]),q:same?o.q+p.q:undefined,u:same?o.u:undefined}}
 function sigLines(){const s=S.sig,d=SIG[s.i],z=s.z,L=[];
- if(d.fixed){L.push(['sushi',[200,300][z]])}else baseLines(s.bases,z).forEach(x=>L.push(x));
+ if(d.fixed){L.push(['sushi',BASES.sushi[z]])}else baseLines(s.bases,z).forEach(x=>L.push(x));
  const rb=d.fixed?true:s.bases.some(b=>RICE.includes(b));
- if(rb&&s.dress)L.push(['dressing',25]);
+ if(rb&&s.dress)L.push(['dressing',DRESS]);
  d.p.forEach(([k,r,l])=>{if(s.prot.has(k))add(L,k,z?l:r)});
- PROT.forEach(k=>{if(s.prot.has(k)&&!d.p.some(x=>x[0]===k))add(L,k,SIGP(k,z))});
+ PROT.forEach(k=>{if(s.prot.has(k)&&!d.p.some(x=>x[0]===k))add(L,k,SIGPV[k][z])});
  d.t.forEach(([k,r,l])=>{if(s.top.has(k))add(L,k,z?l:r)});
  [...TOP,...CRUNCH].forEach(([k,p])=>{if(s.top.has(k)&&!d.t.some(x=>x[0]===k))add(L,k,p)});
- if(s.sauce)L.push([d.s,z?60:30]);
+ if(s.sauce)L.push([d.s,SAUCEV[d.s][z]]);
  return L}
 function byoLines(){const b=S.byo,z=b.z,L=baseLines(b.bases,z);
- if(b.bases.some(x=>RICE.includes(x))&&b.dress)L.push(['dressing',25]);
+ if(b.bases.some(x=>RICE.includes(x))&&b.dress)L.push(['dressing',DRESS]);
  b.p.slice(0,z?3:2).forEach(k=>{if(k)add(L,k,SCOOP[k])});
  for(let i=0;i<b.extra;i++)add(L,b.extraP,SCOOP[b.extraP]);
  [...TOP,...CRUNCH].forEach(([k,p])=>{if(b.top.has(k)||b.crunch.has(k))add(L,k,p)});
- if(b.sauce)L.push([b.sauce,z?60:30]);
+ if(b.sauce)L.push([b.sauce,SAUCEV[b.sauce][z]]);
  return L}
-function calc(L){const t=[0,0,0,0,0,0,0,0];let w=0;const miss=[],est=[],rows=[];
- for(const [k,p] of L){const it=I[k],gg=g(p);let v=null;
-  if(it.st==='P'||gg==null)miss.push(it.n);else{v=it.v.map(x=>x*gg/100);v.forEach((x,i)=>t[i]+=x);w+=gg;if(typeof p!=='number'&&!p.ok)est.push(it.n)}
-  rows.push({it,p,v})}
- return {t,w,miss,est,rows}}
+function calc(L){const t=[0,0,0,0,0,0,0,0];const miss=[],rows=[];
+ for(const [k,p] of L){const it=I[k],v=p.v.slice();v.forEach((x,i)=>t[i]+=x);rows.push({it,p,v})}
+ return {t,miss,rows}}
 
 /* ---------- format (UK labelling) ---------- */
 const f1=x=>{const r=Math.round(x*10)/10;return r<.05?'0':r<10?r.toFixed(1):Math.round(x)+''};
@@ -256,14 +170,14 @@ const chev='<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><
 const acc=(id,title,body)=>`<div class="acc"><button type="button" data-acc="${id}" aria-expanded="${S.open[id]}" aria-controls="p-${id}" id="b-${id}">${title}${chev}</button><div class="body" id="p-${id}" role="region" aria-labelledby="b-${id}" ${S.open[id]?'':'hidden'}>${body}</div></div>`;
 const cb=(grp,k,label,on,sub,off)=>`<label class="${off?'off':''}"><input type="checkbox" data-grp="${grp}" value="${k}" ${on?'checked':''} ${off?'disabled':''}> ${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</label>`;
 const pills=z=>`<div class="pills"><button type="button" class="pill" data-z="0" aria-pressed="${z===0}">Regular</button><button type="button" class="pill" data-z="1" aria-pressed="${z===1}">Large</button></div>`;
-function basesBody(st,z,fixed){if(fixed)return `<p class="hint">This bowl is always served on sushi rice (${[200,300][z]} g) with tortilla chips.</p>${cb('dress','dress','Rice dressing',st.dress,'25 g')}`;
+function basesBody(st,z,fixed){if(fixed)return `<p class="hint">This bowl is always served on sushi rice with tortilla chips.</p>${cb('dress','dress','Rice dressing',st.dress,'')}`;
  const full=st.bases.length>=2;
- return `<p class="hint">Choose one or two bases. Two bases are served 50/50.</p><div class="opts">${Object.keys(BASES).map(k=>cb('base',k,BN[k],st.bases.includes(k),(st.bases.length===2&&st.bases.includes(k)?BASES[k][z]/2:BASES[k][z])+' g',full&&!st.bases.includes(k))).join('')}</div><div class="opts" style="margin-top:6px">${cb('dress','dress','Rice dressing on rice or quinoa',st.dress,'25 g')}</div>`}
+ return `<p class="hint">Choose one or two bases. Two bases are served 50/50.</p><div class="opts">${Object.keys(BASES).map(k=>cb('base',k,BN[k],st.bases.includes(k),'',full&&!st.bases.includes(k))).join('')}</div><div class="opts" style="margin-top:6px">${cb('dress','dress','Rice dressing on rice or quinoa',st.dress,'')}</div>`}
 
 
 function othLines(){const st=S.oth[S.cat],d=OTHER[S.cat].dishes[st.i],L=[];
  if(d.fixedBase)L.push([d.fixedBase[0],d.fixedBase[1]]);
- else if(d.base){const half=st.bases.length===2;st.bases.forEach(b=>L.push([b,WB[b]*(half?.5:1)]))}
+ else if(d.base){const half=st.bases.length===2;st.bases.forEach(b=>L.push([b,half?sc(WB[b],.5):WB[b]]))}
  (d.g||[]).forEach(([lab,items],gi)=>items.forEach(([k,q],ii)=>{if(!st.off.has(gi+':'+ii))add(L,k,q)}));
  (d.i||[]).forEach(([k,q])=>add(L,k,q));
  return L}
@@ -271,8 +185,8 @@ function othControls(c){const st=S.oth[S.cat],O=OTHER[S.cat],d=O.dishes[st.i];
  let h=`<p class="lbl">${O.label}</p><select id="odish" aria-label="${O.label}">${O.dishes.map((x,i)=>`<option value="${i}" ${i===st.i?'selected':''}>${esc(x.n)}</option>`).join('')}</select>`;
  if(d.desc)h+=`<p class="hint" style="margin-top:10px">${esc(d.desc)}</p>`;
  if(S.cat==='warm')h+='<p class="hint" style="margin-top:10px">Warm bowls come in one size.</p>';
- if(d.fixedBase)h+=acc('bases','Bases',`<p class="hint">Served on ${BN[d.fixedBase[0]].toLowerCase()} (${d.fixedBase[1]} g).</p>`);
- else if(d.base){h+=acc('bases','Bases',`<p class="hint">Choose one base.</p><fieldset class="plain"><legend class="sr">Base</legend><div class="opts">${Object.keys(WB).map(k=>`<label><input type="radio" name="obase" value="${k}" ${st.bases[0]===k?'checked':''}> ${esc(BN[k])}<small>${WB[k]} g</small></label>`).join('')}</div></fieldset>`)}
+ if(d.fixedBase)h+=acc('bases','Bases',`<p class="hint">Served on ${BN[d.fixedBase[0]].toLowerCase()}.</p>`);
+ else if(d.base){h+=acc('bases','Bases',`<p class="hint">Choose one base.</p><fieldset class="plain"><legend class="sr">Base</legend><div class="opts">${Object.keys(WB).map(k=>`<label><input type="radio" name="obase" value="${k}" ${st.bases[0]===k?'checked':''}> ${esc(BN[k])}</label>`).join('')}</div></fieldset>`)}
  (d.g||[]).forEach(([lab,items],gi)=>{const id=S.cat+gi;if(!(id in S.open))S.open[id]=false;h+=acc(id,lab,`<div class="opts">${items.map(([k,q],ii)=>cb('oitem',gi+':'+ii,I[k].n,!st.off.has(gi+':'+ii),qtxt(q))).join('')}</div>`)});
  c.innerHTML=h;
  document.getElementById('odish').onchange=e=>{st.i=+e.target.value;st.off=new Set();st.bases=['sushi'];draw()};
@@ -282,12 +196,12 @@ function renderControls(){const c=document.getElementById('controls');
  if(OTHER[S.cat]){othControls(c)}else if(S.cat==='sig'){const s=S.sig,d=SIG[s.i],z=s.z;
   const topKeys=[...d.t.map(x=>x[0]),...[...TOP,...CRUNCH].map(x=>x[0]).filter(k=>!d.t.some(x=>x[0]===k))];
   const tp=k=>{const r=d.t.find(x=>x[0]===k);const p=r?r[1+z]:([...TOP,...CRUNCH].find(x=>x[0]===k)||[])[1];return qtxt(p)};
-  const pp=k=>{const r=d.p.find(x=>x[0]===k);return qtxt(r?r[1+z]:SIGP(k,z))};
+  const pp=k=>{const r=d.p.find(x=>x[0]===k);return qtxt(r?r[1+z]:SIGPV[k][z])};
   c.innerHTML=`<p class="lbl">Bowl</p><select id="bowl" aria-label="Bowl">${SIG.map((x,i)=>`<option value="${i}" ${i===s.i?'selected':''}>${esc(x.n)}</option>`).join('')}</select>${pills(z)}
   ${acc('bases','Bases',basesBody(s,z,d.fixed))}
   ${acc('prot','Proteins',`<div class="opts">${PROT.map(k=>cb('prot',k,I[k].n,s.prot.has(k),pp(k))).join('')}</div>`)}
   ${acc('top','Toppings',`<div class="opts">${topKeys.map(k=>cb('top',k,I[k].n,s.top.has(k),tp(k))).join('')}</div>`)}
-  ${acc('sauce','Sauce',`<div class="opts">${cb('sauce','sauce',I[d.s].n,s.sauce,(z?60:30)+' g')}</div>`)}`;
+  ${acc('sauce','Sauce',`<div class="opts">${cb('sauce','sauce',I[d.s].n,s.sauce,'')}</div>`)}`;
   document.getElementById('bowl').onchange=e=>{loadSig(+e.target.value);draw()};
  }else{const b=S.byo,z=b.z,n=z?3:2;
   const popt=v=>`<option value="">Choose protein</option>${PROT.map(k=>`<option value="${k}" ${v===k?'selected':''}>${esc(I[k].n)}</option>`).join('')}`;
@@ -297,7 +211,7 @@ function renderControls(){const c=document.getElementById('controls');
   ${acc('prot','Extra Protein',`<p class="hint">Each extra scoop is the same size as a protein scoop.</p><select id="xk" aria-label="Extra protein">${PROT.map(k=>`<option value="${k}" ${b.extraP===k?'selected':''}>${esc(I[k].n)}</option>`).join('')}</select><div class="ctr"><button type="button" id="xm" aria-label="Remove extra scoop">−</button><b>${b.extra}</b> extra scoop${b.extra===1?'':'s'}<button type="button" id="xp" aria-label="Add extra scoop">+</button></div>`)}
   ${acc('top','Toppings',`<div class="opts">${TOP.map(([k,p])=>cb('top',k,I[k].n,b.top.has(k),qtxt(p))).join('')}</div>`)}
   ${acc('crunch','Crunchies',`<div class="opts">${CRUNCH.map(([k,p])=>cb('crunch',k,I[k].n,b.crunch.has(k),qtxt(p))).join('')}</div>`)}
-  ${acc('sauce','Sauces',`<fieldset class="plain"><legend class="sr">Sauce</legend><div class="opts">${['',...SAUCES].map(k=>`<label><input type="radio" name="sauce" value="${k}" ${b.sauce===k?'checked':''}> ${k?esc(I[k].n):'No sauce'}<small>${k?(z?60:30)+' g':''}</small></label>`).join('')}</div></fieldset>`)}`;
+  ${acc('sauce','Sauces',`<fieldset class="plain"><legend class="sr">Sauce</legend><div class="opts">${['',...SAUCES].map(k=>`<label><input type="radio" name="sauce" value="${k}" ${b.sauce===k?'checked':''}> ${k?esc(I[k].n):'No sauce'}</label>`).join('')}</div></fieldset>`)}`;
   document.querySelectorAll('[data-scoop]').forEach(e=>e.onchange=()=>{b.p[+e.dataset.scoop]=e.value;draw()});
   document.getElementById('xk').onchange=e=>{b.extraP=e.target.value;draw()};
   document.getElementById('xm').onclick=()=>{b.extra=Math.max(0,b.extra-1);draw()};
@@ -328,23 +242,18 @@ function renderResult(){const oth=!!OTHER[S.cat],isSig=S.cat==='sig',st=oth?S.ot
  ${tile('Protein',f1(t[6])+' g','p')}${tile('Fat',f1(t[2])+' g')}${tile('Saturates',f1(t[3])+' g')}${tile('Carbohydrates',f1(t[4])+' g')}
  ${tile('Sugars',f1(t[5])+' g')}${tile('Salt',fs(t[7])+' g')}<div class="t"><span>Energy</span><b>${Math.round(t[1])} kcal</b><small>${Math.round(t[0])} kJ</small></div></div>
  ${pending?'<p class="msg">Choose a protein for each scoop to finish building your bowl.</p>':''}
- ${R.miss.length?`<p class="msg">Not included yet: ${R.miss.map(esc).join(', ')}. Values shown are lower than the real bowl.</p>`:''}
- <div class="acc" style="margin-top:12px;border-top:1px solid var(--line)"><button type="button" data-acc="ing" aria-expanded="${S.open.ing}">Ingredients & portions${chev}</button><div class="body" ${S.open.ing?'':'hidden'}>
- <table><thead><tr><th>Ingredient</th><th class="n">Portion</th><th class="n">kcal</th></tr></thead><tbody>${R.rows.map(r=>`<tr><td>${esc(r.it.n)}</td><td class="n">${esc(qtxt(r.p))}</td><td class="n">${r.v?Math.round(r.v[1]):'—'}</td></tr>`).join('')}
- <tr><td><b>Total</b></td><td class="n"><b>${Math.round(R.w)} g</b></td><td class="n"><b>${Math.round(t[1])}</b></td></tr></tbody></table></div></div>
+ <div class="acc" style="margin-top:12px;border-top:1px solid var(--line)"><button type="button" data-acc="ing" aria-expanded="${S.open.ing}">What's in it${chev}</button><div class="body" ${S.open.ing?'':'hidden'}>
+ <table><thead><tr><th>Ingredient</th><th class="n">kcal</th></tr></thead><tbody>${R.rows.map(r=>`<tr><td>${esc(r.it.n)}${qtxt(r.p)?` <small>(${esc(qtxt(r.p))})</small>`:''}</td><td class="n">${Math.round(r.v[1])}</td></tr>`).join('')}
+ <tr><td><b>Total</b></td><td class="n"><b>${Math.round(t[1])}</b></td></tr></tbody></table></div></div>
  <p class="foot">Values per portion, calculated from our recipes and our suppliers' specifications, using standard reference values where no specification is available. Portions are prepared by hand, so values may vary slightly. For allergens, please see our allergen information or ask in store.</p>`;
  document.getElementById('live').textContent=`${title}: ${Math.round(t[1])} kcal, protein ${f1(t[6])} g, fat ${f1(t[2])} g, salt ${fs(t[7])} g`;
  document.querySelector('#result [data-acc]').onclick=()=>{S.open.ing=!S.open.ing;draw()};
  return R}
 
-function renderData(){const ST={S:'Supplier spec',C:'Fourth recipe',R:'UK reference',V:'Supplier spec',P:'—'};
- const ks=Object.keys(I).filter(k=>!I[k].hide);
- document.getElementById('data').innerHTML=`<p>Per 100 g. Supplier spec: supplier's nutrition specification. Fourth recipe: calculated from our batch recipe. UK reference: standard UK reference values.</p><div class="scroll"><table><thead><tr><th>Ingredient</th><th>Data</th><th class="n">kcal</th><th class="n">Fat</th><th class="n">Sat</th><th class="n">Carb</th><th class="n">Sug</th><th class="n">Prot</th><th class="n">Salt</th><th>Source</th></tr></thead><tbody>${ks.map(k=>{const it=I[k],v=it.v;return `<tr><td>${esc(it.n)}</td><td><span class="st ${it.st}">${ST[it.st]}</span></td>${v?[1,2,3,4,5,6].map(i=>`<td class="n">${i===1?Math.round(v[i]):f1(v[i])}</td>`).join('')+`<td class="n">${fs(v[7])}</td>`:'<td class="n" colspan="7">—</td>'}<td style="font-size:13px">${esc(it.src)}</td></tr>`}).join('')}</tbody></table></div>`}
-
 function focusKey(e){if(!e||e===document.body)return null;if(e.id&&e.id!=='cat')return '#'+CSS.escape(e.id);for(const a of ['data-acc','data-z','data-scoop']){if(e.hasAttribute(a))return `[${a}="${e.getAttribute(a)}"]`}if(e.type==='checkbox')return `input[data-grp="${e.dataset.grp}"][value="${e.value}"]`;if(e.type==='radio')return `input[name="${e.name}"][value="${e.value}"]`;return null}
 function draw(){const k=focusKey(document.activeElement);renderControls();const R=renderResult();if(k){const n=document.querySelector(k);if(n)n.focus({preventScroll:true})}return R}
 document.getElementById('cat').onchange=e=>{S.cat=e.target.value;draw()};
-renderData();draw();
+draw();
 window.__HP={I,SIG,S,calc,sigLines,byoLines,othLines,OTHER,loadSig,draw};
 }
 </script>
