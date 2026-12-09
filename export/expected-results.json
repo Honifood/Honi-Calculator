@@ -70,9 +70,7 @@
     "sugars": "24",
     "protein": "26",
     "salt": "6.6"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIG-1-L",
@@ -143,9 +141,7 @@
     "sugars": "35",
     "protein": "40",
     "salt": "9.9"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIG-2-R",
@@ -216,11 +212,7 @@
     "sugars": "17",
     "protein": "25",
     "salt": "6.7"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Red chilli"
-   ]
+   }
   },
   {
    "id": "SIG-2-L",
@@ -291,11 +283,7 @@
     "sugars": "26",
     "protein": "39",
     "salt": "10.0"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Red chilli"
-   ]
+   }
   },
   {
    "id": "SIG-3-R",
@@ -354,9 +342,7 @@
     "sugars": "25",
     "protein": "21",
     "salt": "5.6"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIG-3-L",
@@ -415,9 +401,7 @@
     "sugars": "31",
     "protein": "30",
     "salt": "7.5"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIG-4-R",
@@ -484,11 +468,7 @@
     "sugars": "26",
     "protein": "14",
     "salt": "6.3"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Red chilli"
-   ]
+   }
   },
   {
    "id": "SIG-4-L",
@@ -555,11 +535,7 @@
     "sugars": "36",
     "protein": "22",
     "salt": "9.8"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Red chilli"
-   ]
+   }
   },
   {
    "id": "SIG-5-R",
@@ -626,11 +602,7 @@
     "sugars": "29",
     "protein": "20",
     "salt": "6.1"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Red chilli"
-   ]
+   }
   },
   {
    "id": "SIG-5-L",
@@ -697,11 +669,7 @@
     "sugars": "44",
     "protein": "31",
     "salt": "9.2"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Red chilli"
-   ]
+   }
   },
   {
    "id": "SIG-6-R",
@@ -760,9 +728,7 @@
     "sugars": "23",
     "protein": "29",
     "salt": "5.5"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIG-6-L",
@@ -821,9 +787,7 @@
     "sugars": "38",
     "protein": "45",
     "salt": "8.4"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIG-7-R",
@@ -894,13 +858,7 @@
     "sugars": "26",
     "protein": "19",
     "salt": "7.0"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Swicy prawns",
-    "Tortilla chips",
-    "Furikake"
-   ]
+   }
   },
   {
    "id": "SIG-7-L",
@@ -971,13 +929,7 @@
     "sugars": "34",
     "protein": "27",
     "salt": "9.6"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Swicy prawns",
-    "Tortilla chips",
-    "Furikake"
-   ]
+   }
   },
   {
    "id": "WARM-1",
@@ -1028,11 +980,7 @@
     "sugars": "17",
     "protein": "28",
     "salt": "7.4"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Coriander"
-   ]
+   }
   },
   {
    "id": "WARM-2",
@@ -1091,11 +1039,7 @@
     "sugars": "32",
     "protein": "47",
     "salt": "8.1"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Red chilli"
-   ]
+   }
   },
   {
    "id": "WARM-3",
@@ -1150,9 +1094,7 @@
     "sugars": "36",
     "protein": "49",
     "salt": "7.3"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "WARM-4",
@@ -1203,11 +1145,7 @@
     "sugars": "24",
     "protein": "18",
     "salt": "7.0"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Coriander"
-   ]
+   }
   },
   {
    "id": "RAMEN-1",
@@ -1278,12 +1216,7 @@
     "sugars": "8.8",
     "protein": "30",
     "salt": "12.2"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Coriander",
-    "Nori"
-   ]
+   }
   },
   {
    "id": "RAMEN-2",
@@ -1358,12 +1291,7 @@
     "sugars": "12",
     "protein": "26",
     "salt": "13.6"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Coriander",
-    "Nori"
-   ]
+   }
   },
   {
    "id": "RAMEN-3",
@@ -1434,12 +1362,7 @@
     "sugars": "15",
     "protein": "25",
     "salt": "11.1"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Coriander",
-    "Nori"
-   ]
+   }
   },
   {
    "id": "RAMEN-4",
@@ -1510,12 +1433,7 @@
     "sugars": "14",
     "protein": "32",
     "salt": "14.0"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Coriander",
-    "Nori"
-   ]
+   }
   },
   {
    "id": "RAMEN-5",
@@ -1586,12 +1504,7 @@
     "sugars": "10",
     "protein": "21",
     "salt": "12.6"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Coriander",
-    "Nori"
-   ]
+   }
   },
   {
    "id": "SIDES-1",
@@ -1626,9 +1539,7 @@
     "sugars": "15",
     "protein": "21",
     "salt": "3.8"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIDES-2",
@@ -1663,9 +1574,7 @@
     "sugars": "2.6",
     "protein": "16",
     "salt": "1.8"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIDES-3",
@@ -1700,9 +1609,7 @@
     "sugars": "9.5",
     "protein": "6.3",
     "salt": "1.4"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIDES-4",
@@ -1733,9 +1640,7 @@
     "sugars": "5.0",
     "protein": "8.5",
     "salt": "2.8"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIDES-5",
@@ -1770,11 +1675,7 @@
     "sugars": "0.1",
     "protein": "1.9",
     "salt": "0.88"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Red chilli"
-   ]
+   }
   },
   {
    "id": "SIDES-6",
@@ -1809,9 +1710,7 @@
     "sugars": "6.7",
     "protein": "2.1",
     "salt": "0.71"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIDES-7",
@@ -1850,49 +1749,10 @@
     "sugars": "8.2",
     "protein": "2.0",
     "salt": "2.6"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SIDES-8",
-   "description": "Side Edamame – default",
-   "lines_g": [
-    {
-     "ingredient": "edapod",
-     "grams": 120
-    },
-    {
-     "ingredient": "maldon",
-     "grams": 1
-    }
-   ],
-   "weight_g": 121,
-   "exact": {
-    "energy_kj": 628.8,
-    "energy_kcal": 150,
-    "fat": 3,
-    "saturates": 0.48,
-    "carbohydrate": 15.6,
-    "sugars": 2.16,
-    "protein": 14.4,
-    "salt": 2.2
-   },
-   "label": {
-    "energy_kj": "629",
-    "energy_kcal": "150",
-    "fat": "3.0",
-    "saturates": "0.5",
-    "carbohydrate": "16",
-    "sugars": "2.2",
-    "protein": "14",
-    "salt": "2.2"
-   },
-   "missing": [],
-   "estimated_portions": []
-  },
-  {
-   "id": "SIDES-9",
    "description": "Side Pickled Ginger – default",
    "lines_g": [
     {
@@ -1920,17 +1780,15 @@
     "sugars": "0",
     "protein": "0.7",
     "salt": "1.2"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
-   "id": "SIDES-10",
+   "id": "SIDES-9",
    "description": "Side Chicken Gyoza – default",
    "lines_g": [
     {
      "ingredient": "gyoza",
-     "grams": 100
+     "grams": 80
     },
     {
      "ingredient": "spring",
@@ -1941,37 +1799,35 @@
      "grams": 5
     }
    ],
-   "weight_g": 115,
+   "weight_g": 95,
    "exact": {
-    "energy_kj": 668.547,
-    "energy_kcal": 158.862,
-    "fat": 2.856,
-    "saturates": 0.307,
-    "carbohydrate": 24.646,
-    "sugars": 5.059,
-    "protein": 7.439,
-    "salt": 1.351
+    "energy_kj": 544.947,
+    "energy_kcal": 129.462,
+    "fat": 2.296,
+    "saturates": 0.247,
+    "carbohydrate": 20.246,
+    "sugars": 4.559,
+    "protein": 5.999,
+    "salt": 1.131
    },
    "label": {
-    "energy_kj": "669",
-    "energy_kcal": "159",
-    "fat": "2.9",
-    "saturates": "0.3",
-    "carbohydrate": "25",
-    "sugars": "5.1",
-    "protein": "7.4",
-    "salt": "1.4"
-   },
-   "missing": [],
-   "estimated_portions": []
+    "energy_kj": "545",
+    "energy_kcal": "129",
+    "fat": "2.3",
+    "saturates": "0.2",
+    "carbohydrate": "20",
+    "sugars": "4.6",
+    "protein": "6.0",
+    "salt": "1.1"
+   }
   },
   {
-   "id": "SIDES-11",
+   "id": "SIDES-10",
    "description": "Side Ebi Gyoza – default",
    "lines_g": [
     {
      "ingredient": "ebigyoza",
-     "grams": 125
+     "grams": 100
     },
     {
      "ingredient": "spring",
@@ -1982,32 +1838,30 @@
      "grams": 2
     }
    ],
-   "weight_g": 137,
+   "weight_g": 112,
    "exact": {
-    "energy_kj": 1061.4,
-    "energy_kcal": 252.81,
-    "fat": 11.195,
-    "saturates": 1.763,
-    "carbohydrate": 24.335,
-    "sugars": 3.398,
-    "protein": 13.28,
-    "salt": 0.504
+    "energy_kj": 860.9,
+    "energy_kcal": 205.06,
+    "fat": 9.12,
+    "saturates": 1.438,
+    "carbohydrate": 19.71,
+    "sugars": 2.898,
+    "protein": 10.73,
+    "salt": 0.404
    },
    "label": {
-    "energy_kj": "1061",
-    "energy_kcal": "253",
-    "fat": "11",
-    "saturates": "1.8",
-    "carbohydrate": "24",
-    "sugars": "3.4",
-    "protein": "13",
-    "salt": "0.50"
-   },
-   "missing": [],
-   "estimated_portions": []
+    "energy_kj": "861",
+    "energy_kcal": "205",
+    "fat": "9.1",
+    "saturates": "1.4",
+    "carbohydrate": "20",
+    "sugars": "2.9",
+    "protein": "11",
+    "salt": "0.40"
+   }
   },
   {
-   "id": "SIDES-12",
+   "id": "SIDES-11",
    "description": "Side Chicken Teriyaki Skewer – default",
    "lines_g": [
     {
@@ -2047,12 +1901,10 @@
     "sugars": "30",
     "protein": "24",
     "salt": "5.6"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
-   "id": "SIDES-13",
+   "id": "SIDES-12",
    "description": "Side Plain Sushi Rice – default",
    "lines_g": [
     {
@@ -2080,12 +1932,10 @@
     "sugars": "8.5",
     "protein": "9.2",
     "salt": "3.4"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
-   "id": "SIDES-14",
+   "id": "SIDES-13",
    "description": "Side Tsukune Teriyaki Skewer – default",
    "lines_g": [
     {
@@ -2125,9 +1975,7 @@
     "sugars": "26",
     "protein": "21",
     "salt": "5.5"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SUSHI-1",
@@ -2190,9 +2038,7 @@
     "sugars": "7.9",
     "protein": "10",
     "salt": "2.4"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SUSHI-2",
@@ -2239,9 +2085,7 @@
     "sugars": "5.9",
     "protein": "15",
     "salt": "3.1"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SUSHI-3",
@@ -2296,9 +2140,7 @@
     "sugars": "7.3",
     "protein": "9.0",
     "salt": "2.6"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SUSHI-4",
@@ -2361,9 +2203,7 @@
     "sugars": "7.3",
     "protein": "11",
     "salt": "2.4"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SUSHI-5",
@@ -2402,9 +2242,7 @@
     "sugars": "3.6",
     "protein": "16",
     "salt": "3.3"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SUSHI-6",
@@ -2431,33 +2269,35 @@
      "grams": 73.3333
     },
     {
+     "ingredient": "avo",
+     "grams": 20
+    },
+    {
      "ingredient": "sushi",
      "grams": 100
     }
    ],
-   "weight_g": 271.67,
+   "weight_g": 291.67,
    "exact": {
-    "energy_kj": 2232.832,
-    "energy_kcal": 529.824,
-    "fat": 13.473,
-    "saturates": 2.519,
-    "carbohydrate": 77.391,
+    "energy_kj": 2412.752,
+    "energy_kcal": 572.744,
+    "fat": 17.311,
+    "saturates": 3.159,
+    "carbohydrate": 79.093,
     "sugars": 9.191,
-    "protein": 23.713,
-    "salt": 3.027
+    "protein": 24.105,
+    "salt": 3.028
    },
    "label": {
-    "energy_kj": "2233",
-    "energy_kcal": "530",
-    "fat": "13",
-    "saturates": "2.5",
-    "carbohydrate": "77",
+    "energy_kj": "2413",
+    "energy_kcal": "573",
+    "fat": "17",
+    "saturates": "3.2",
+    "carbohydrate": "79",
     "sugars": "9.2",
     "protein": "24",
     "salt": "3.0"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SUSHI-7",
@@ -2484,33 +2324,35 @@
      "grams": 35.5556
     },
     {
+     "ingredient": "avo",
+     "grams": 13.3333
+    },
+    {
      "ingredient": "sushi",
      "grams": 40
     }
    ],
-   "weight_g": 141.11,
+   "weight_g": 154.44,
    "exact": {
-    "energy_kj": 1168.552,
-    "energy_kcal": 277.274,
-    "fat": 6.8,
-    "saturates": 1.267,
-    "carbohydrate": 41.107,
+    "energy_kj": 1288.498,
+    "energy_kcal": 305.887,
+    "fat": 9.359,
+    "saturates": 1.694,
+    "carbohydrate": 42.242,
     "sugars": 5.369,
-    "protein": 12.328,
-    "salt": 1.703
+    "protein": 12.59,
+    "salt": 1.704
    },
    "label": {
-    "energy_kj": "1169",
-    "energy_kcal": "277",
-    "fat": "6.8",
-    "saturates": "1.3",
-    "carbohydrate": "41",
+    "energy_kj": "1288",
+    "energy_kcal": "306",
+    "fat": "9.4",
+    "saturates": "1.7",
+    "carbohydrate": "42",
     "sugars": "5.4",
-    "protein": "12",
+    "protein": "13",
     "salt": "1.7"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SUSHI-8",
@@ -2565,9 +2407,7 @@
     "sugars": "6.7",
     "protein": "17",
     "salt": "2.2"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "SUSHI-9",
@@ -2598,6 +2438,14 @@
      "grams": 3.3333
     },
     {
+     "ingredient": "avo",
+     "grams": 20
+    },
+    {
+     "ingredient": "cucumber",
+     "grams": 20
+    },
+    {
      "ingredient": "sushi",
      "grams": 115.5556
     },
@@ -2606,29 +2454,27 @@
      "grams": 26.6667
     }
    ],
-   "weight_g": 308.5,
+   "weight_g": 348.5,
    "exact": {
-    "energy_kj": 2696.905,
-    "energy_kcal": 640.526,
-    "fat": 20.548,
-    "saturates": 3.48,
-    "carbohydrate": 85.236,
-    "sugars": 8.396,
-    "protein": 27.415,
-    "salt": 2.941
+    "energy_kj": 2888.825,
+    "energy_kcal": 686.246,
+    "fat": 24.506,
+    "saturates": 4.12,
+    "carbohydrate": 87.178,
+    "sugars": 8.636,
+    "protein": 28.007,
+    "salt": 2.944
    },
    "label": {
-    "energy_kj": "2697",
-    "energy_kcal": "641",
-    "fat": "21",
-    "saturates": "3.5",
-    "carbohydrate": "85",
-    "sugars": "8.4",
-    "protein": "27",
+    "energy_kj": "2889",
+    "energy_kcal": "686",
+    "fat": "25",
+    "saturates": "4.1",
+    "carbohydrate": "87",
+    "sugars": "8.6",
+    "protein": "28",
     "salt": "2.9"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "CUS-1",
@@ -2699,9 +2545,7 @@
     "sugars": "25",
     "protein": "28",
     "salt": "7.0"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "CUS-2",
@@ -2776,9 +2620,7 @@
     "sugars": "36",
     "protein": "57",
     "salt": "10.9"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "CUS-3",
@@ -2841,11 +2683,7 @@
     "sugars": "13",
     "protein": "23",
     "salt": "4.9"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Red chilli"
-   ]
+   }
   },
   {
    "id": "CUS-4",
@@ -2912,11 +2750,7 @@
     "sugars": "29",
     "protein": "20",
     "salt": "5.9"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Red chilli"
-   ]
+   }
   },
   {
    "id": "CUS-5",
@@ -2971,9 +2805,7 @@
     "sugars": "14",
     "protein": "23",
     "salt": "2.0"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "CUS-6",
@@ -3052,9 +2884,7 @@
     "sugars": "28",
     "protein": "33",
     "salt": "7.5"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "BYO-1",
@@ -3113,9 +2943,7 @@
     "sugars": "15",
     "protein": "28",
     "salt": "5.8"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "BYO-2",
@@ -3186,11 +3014,7 @@
     "sugars": "22",
     "protein": "27",
     "salt": "6.6"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Furikake"
-   ]
+   }
   },
   {
    "id": "BYO-3",
@@ -3225,9 +3049,7 @@
     "sugars": "1.0",
     "protein": "7.7",
     "salt": "0.46"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "BYO-4",
@@ -3278,11 +3100,7 @@
     "sugars": "9.3",
     "protein": "20",
     "salt": "3.2"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Red chilli"
-   ]
+   }
   },
   {
    "id": "BYO-5",
@@ -3325,9 +3143,7 @@
     "sugars": "34",
     "protein": "33",
     "salt": "8.4"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "BYO-6",
@@ -3370,9 +3186,7 @@
     "sugars": "14",
     "protein": "14",
     "salt": "3.2"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "CUS-7",
@@ -3427,9 +3241,7 @@
     "sugars": "31",
     "protein": "53",
     "salt": "3.9"
-   },
-   "missing": [],
-   "estimated_portions": []
+   }
   },
   {
    "id": "CUS-8",
@@ -3476,11 +3288,7 @@
     "sugars": "15",
     "protein": "27",
     "salt": "6.8"
-   },
-   "missing": [],
-   "estimated_portions": [
-    "Coriander"
-   ]
+   }
   }
  ]
 }

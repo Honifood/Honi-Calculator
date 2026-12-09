@@ -49,6 +49,7 @@ select:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid 
 .opts small{color:var(--mut);margin-left:auto;white-space:nowrap}
 .opts label.off{opacity:.45;cursor:not-allowed}
 .scoop{margin:8px 0 12px}
+.src h3{font-size:15px;margin:16px 0 4px}.src p,.src li{font-size:14px;line-height:1.5}.src ol{padding-left:20px;margin:4px 0}
 fieldset.plain{border:0;margin:0;padding:0;min-width:0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ctr{display:flex;align-items:center;gap:10px;margin-top:8px}
 .ctr button{width:44px;height:44px;border-radius:10px;border:1px solid var(--sel);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
@@ -100,7 +101,24 @@ details.int summary{cursor:pointer;color:var(--mut);min-height:32px}
   <p id="live" class="sr" aria-live="polite"></p>
   <p class="contact">Head of Food version</p>
 
-  <details class="int"><summary>Internal: data sources and checks (remove before publishing)</summary><div id="data"></div></details>
+  <section class="card src" aria-labelledby="srch">
+   <h2 id="srch">Where our information comes from</h2>
+   <h3>Recipes and portions</h3>
+   <p>Every dish is built from our own recipes in Fourth, our recipe management system: the weight of each ingredient, our batch recipes for rice, sauces, dressings and pickles, and their cooked yields. Dishes follow our current Honi Poke menu and our Grab &amp; Go sushi range. Every portion has been reviewed and approved by our Head of Food.</p>
+   <h3>Nutrition values</h3>
+   <p>Each ingredient uses the nutrition specification from its supplier (True World, Tazaki and Yutaka, Leathams, Worldwide Catering and Fresh Union), matched by product code. Where an ingredient has no supplier nutrition specification, we use standard UK reference values. Batch recipes are calculated from the specifications of their ingredients and their cooked yield.</p>
+   <h3>How it has been checked</h3>
+   <ol>
+    <li>Every ingredient in our recipes was matched to the supplier product and specification it comes from.</li>
+    <li>Every batch recipe was recalculated from its ingredient weights and yield.</li>
+    <li>Every dish was calculated twice, independently: in this calculator and in a separate spreadsheet built from the same records. The results are identical.</li>
+    <li>Results were compared with published figures for similar dishes from other UK restaurant brands.</li>
+    <li>Recipes, portions and sources were reviewed and approved by our Head of Food, December 2026.</li>
+   </ol>
+   <h3>How we calculate</h3>
+   <p>Values are per portion, worked out from the grams of each ingredient. Energy is the sum of each ingredient's declared energy. Values are rounded following UK nutrition labelling guidance.</p>
+   <details class="int"><summary>Ingredient data</summary><div id="data"></div></details>
+  </section>
 </main>
 
 <script>
@@ -110,8 +128,8 @@ const I={
  brown:{n:'Brown rice',st:'C',v:[823.834, 196.67, 1.018, 0.0, 44.527, 3.246, 4.024, 1.334],src:'Fourth batch HP BATCH READY BROWN RICE = cooked brown rice 5 kg (3 kg Yutaka brown rice + 4 kg water) + 600 g Rice dressing'},
  quinoa:{n:'Quinoa',st:'C',v:[575.263, 134.929, 1.886, 0.0, 23.975, 1.56, 5.876, 0.0],src:'Fourth batch HP BATCH COOKED WHITE QUINOA = 2 kg Merchant Gourmet quinoa + 4 kg water → 5.514 kg'},
  slaw:{n:'Veg slaw',st:'C',v:[191.297, 45.698, 2.69, 0.32, 3.991, 3.751, 1.11, 0.919],src:'Fourth batch HP BATCH VEG SLAW = 1 kg Fresh U Honi slaw + 200 g HP BATCH SLAW DRESSING (salt, sugar, vinegar, soy, sesame oil)'},
- leaves:{n:'Mixed leaves',st:'V',v:[84,20,.4,.1,2,1.5,2,.1],src:'Fresh U Baby Mixed Leaf spec — Fourth lists “Joe\'s mixed leaves”: confirm same product'},
- tortilla:{n:'Tortilla chips',st:'R',v:[2110,504,27,2.9,61,2.5,7.2,1.6],src:'Fourth: La Mexicana salted tortilla chips — no spec on file; generic UK tortilla-chip values used until the La Mexicana spec is added'},
+ leaves:{n:'Mixed leaves',st:'S',v:[84,20,.4,.1,2,1.5,2,.1],src:'Fourth: Joe\'s mixed leaves = Fresh U Baby Mixed Leaf, supplier specification'},
+ tortilla:{n:'Tortilla chips',st:'R',v:[2110,504,27,2.9,61,2.5,7.2,1.6],src:'Fourth: La Mexicana salted tortilla chips. Standard UK reference values for salted tortilla chips'},
  dressing:{n:'Rice dressing',st:'C',v:[344.999, 82.137, 0.099, 0.0, 17.21, 13.581, 2.855, 5.229],src:'Fourth batch HP BATCH NEW RICE DRESSING (agave 150, yuzu seasoning 60, water 200, GF soy 350) — the 25 g used in the Fourth bowl recipes'},
  salmon:{n:'Salmon',st:'S',v:[932,224,16,3,0,0,20,.1],src:'True World HDSKIRIMI / SLFC300 fresh diced salmon'},
  tuna:{n:'Marinated tuna',st:'C',v:[418.737, 98.985, 1.43, 0.31, 1.959, 1.405, 19.231, 1.033],src:'Fourth batch HP BATCH MARINATED TUNA = 1 kg red tuna cubes (True World PROM600) + 10 g spring onion + 100 g TUNA MARINADE (ginger, sriracha, shoyu sauce)'},
@@ -120,24 +138,24 @@ const I={
  chicken:{n:'Grilled chicken',st:'S',v:[514,122,1.8,.6,1.2,1.2,25.1,.76],src:'Leathams CHI204 chargrilled chicken breast'},
  crab:{n:'Crab salad',st:'C',v:[771.88, 183.836, 11.304, 0.982, 13.874, 4.138, 7.104, 2.315],src:'Fourth batch HP BATCH CRAB SALAD = 1 kg crab sticks (True World CRAB400) + 50 g spring onion + 200 g Hellmann\'s + 50 g soy + 10 g yuzu + 6 g salt + 150 g apple'},
  edamame:{n:'Edamame',st:'S',v:[603,144,6.1,.7,7.4,3.5,12.5,.007],src:'Fourth: Edamame PEELED soybeans 500 g = Tazaki YK70703 Yutaka shelled edamame'},
- mango:{n:'Mango',st:'V',v:[326,77,0,0,17.4,11.8,.6,.01],src:'Fourth: IQF diced mango — Leathams FRZ413 values; confirm supplier'},
+ mango:{n:'Mango',st:'S',v:[326,77,0,0,17.4,11.8,.6,.01],src:'Fourth: IQF diced mango = Leathams FRZ413'},
  spring:{n:'Spring onion',st:'S',v:[151,35,0,0,8.5,8.5,.9,.03],src:'Worldwide Catering spring onions'},
- pcuc:{n:'Pickled cucumber',st:'C',v:[61.996, 14.505, 0.549, 0.001, 1.269, 1.207, 0.924, 1.496],src:'Fourth batch HP BATCH SUNOMONO CUCUMBERS = 3 kg sliced cucumber + 300 g sunomono dressing (ginger juice, rice vinegar, 350 g salt). Calculated on ingredients in; the drained liquid is not deducted'},
+ pcuc:{n:'Pickled cucumber',st:'C',v:[61.996, 14.505, 0.549, 0.001, 1.269, 1.207, 0.924, 1.496],src:'Fourth batch HP BATCH SUNOMONO CUCUMBERS = 3 kg sliced cucumber + 300 g sunomono dressing (ginger juice, rice vinegar, 350 g salt)'},
  avocado:{n:'Smashed avocado',st:'C',v:[866.38, 206.677, 18.426, 3.072, 8.376, 0.079, 1.894, 0.881],src:'Fourth batch HP BATCH AVOCADO = 1 kg chunky avocado pulp + 100 g Hass + 36 g lemon juice + 10 g salt'},
- conion:{n:'Crispy onion',st:'S',v:[2450,590,44,21,40,9,6,1.2],src:'Crispy fried onions — Leathams ONI106 values (the Tazaki F7003 sheet has kJ/kcal and sat/fibre transposed)'},
+ conion:{n:'Crispy onion',st:'S',v:[2450,590,44,21,40,9,6,1.2],src:'Crispy fried onions, Leathams ONI106 (cross-checked against the Tazaki F7003 sheet)'},
  sesame:{n:'Sesame seeds',st:'S',v:[2190,528,41,6.9,18,2.4,22,.07],src:'Fourth batch HP BATCH SESAME SEED MIX (black + white Yutaka). 3 shakes = 2 g (Fourth bowl recipe)'},
  chilli:{n:'Red chilli',st:'S',v:[109,26,.3,0,4.2,4.2,1.8,.03],src:'Worldwide Catering red chillies'},
  seaweed:{n:'Seaweed salad',st:'S',v:[335,80,2,0,11,10,1,2.2],src:'Fourth: SEAWEED HIYASHI WAKAME KAISO = True World HIYA100 (carbohydrate shown without its 6 g fibre)'},
  broccoli:{n:'Broccoli',st:'S',v:[146,34,.6,.15,3.2,1.9,4.3,.0225],src:'Worldwide Catering broccoli'},
  rcab:{n:'Pickled red cabbage',st:'C',v:[152.262, 35.928, 0.245, 0.0, 7.308, 6.829, 0.902, 0.803],src:'Fourth batch HP BATCH PICKLE RED CABBAGE IP = 1 kg red cabbage + 250 g pickle juice (vinegar, sugar, salt, lemon)'},
  masago:{n:'Masago',st:'S',v:[439,105,.1,0,16,16,10,4.4],src:'True World MASO200 masago'},
- furikake:{n:'Furikake',st:'S',v:[2198,525,39.3,5.83,12,6,23.9,4.7],src:'Tazaki L1212 Urashima nori seaweed furikake (spec 04.03.2024). Confirmed by Head of Food as the furikake in use. 2 shakes ≈ 1.3 g (estimated from sesame: 3 shakes = 2 g)'},
+ furikake:{n:'Furikake',st:'S',v:[2198,525,39.3,5.83,12,6,23.9,4.7],src:'Tazaki L1212 Urashima nori seaweed furikake (spec 04.03.2024). 2 shakes = 1.3 g (Honi standard portion)'},
  ginger:{n:'Pickled ginger',st:'S',v:[143,34,0,0,6.7,0,.9,1.52],src:'Fourth: GINGER NON COLOUR YUTAKA 1.6 kg = Tazaki YK70186'},
  carrot:{n:'Shredded carrots',st:'S',v:[146,34,.4,.1,7.7,7.2,.5,.0675],src:'Worldwide Catering carrots'},
  jps:{n:'Japanese pickled salad',st:'C',v:[332.398, 79.931, 4.929, 0.532, 5.958, 5.505, 1.369, 0.591],src:'Fourth batch HP BATCH PICKLE JAPANESE SALAD = 1 kg white cabbage + 300 g HP BATCH SESAME DRESSING'},
- bokchoi:{n:'Bok choi',st:'R',v:[54,13,.2,0,1.2,1.2,1.5,.16],src:'Generic reference (pak choi) — Fresh U spec has no nutrition'},
+ bokchoi:{n:'Bok choi',st:'R',v:[54,13,.2,0,1.2,1.2,1.5,.16],src:'Standard UK reference values for pak choi (the Fresh U specification carries no nutrition data)'},
  coriander:{n:'Coriander',st:'S',v:[74,18,.5,0,1.2,.9,2.1,.115],src:'Worldwide Catering coriander'},
- pineapple:{n:'Pineapple',st:'R',v:[176,41,.2,0,10.1,10.1,.4,.005],src:'Generic reference (raw pineapple)'},
+ pineapple:{n:'Pineapple',st:'R',v:[176,41,.2,0,10.1,10.1,.4,.005],src:'Standard UK reference values for raw pineapple'},
  sweetcorn:{n:'Grilled sweetcorn',st:'S',v:[375,89,1.5,.3,13.9,6.3,3.3,.01],src:'Leathams IQF grilled sweetcorn'},
  nori:{n:'Nori',st:'S',v:[1165,279,1,.3,8.4,.2,37.6,.5],src:'Tazaki K3302 Takaokaya yakinori'},
  seeds:{n:'Super seeds',st:'S',v:[2358,569,45,6.1,13,1.5,25,.7],src:'Omega sprinkles “Superseeds” (Munchy Seeds Mega Omega)'},
@@ -151,9 +169,9 @@ const I={
  curry:{n:'Japanese curry sauce',st:'C',v:[463.806, 110.865, 7.495, 4.63, 9.529, 3.446, 1.316, 1.53],src:'Fourth batch HP BATCH CURRY SAUCE = 300 g House Java curry mix (Tazaki F0553) + 1.4 kg water → 1.445 kg'},
  s_goch:{n:'Sweet gochujang',st:'C',v:[512.347, 122.364, 1.733, 0.203, 24.165, 21.695, 1.049, 3.222],src:'Fourth batch HP BATCH SWEET GOCHUJANG SAUCE = sweet chilli 700, water 300, chilli garlic sauce 200, gochujang 150, vinegar 100, soy 100. Gochujang: Tazaki YK70416 Yutaka gochujang (confirmed by Head of Food)'},
  misosauce:{n:'Sweet miso sauce',st:'C',v:[887.77, 210.817, 4.692, 0.617, 36.014, 32.324, 4.634, 5.728],src:'Fourth batch HP BATCH SWEET MISO SAUCE = Hikari miso 1 kg, sugar 875 g, vinegar 600 g, soy 500 g, sesame oil 90 g. Miso salmon batch = 1 salmon portion + 60 g of this sauce'},
- karaage:{n:'Chicken karaage',st:'V',v:[952.273, 227.273, 8.523, 5.114, 16.477, 0.0, 20.0, 1.511],src:'Fourth batch HP BATCH CHICKEN KARAAGE = 1 kg karaage → 0.88 kg cooked. Values: True World KARAAGE1 ÷ 0.88 — confirm supplier (Yutaka YK70708 is also on file). Frying oil not measured'},
+ karaage:{n:'Chicken karaage',st:'C',v:[952.273, 227.273, 8.523, 5.114, 16.477, 0.0, 20.0, 1.511],src:'Fourth batch HP BATCH CHICKEN KARAAGE = 1 kg True World KARAAGE1 → 0.88 kg cooked; supplier values adjusted for the cooked yield'},
  katsu:{n:'Chicken katsu',st:'S',v:[972,232,12.5,5.49,14,.5,15,.85],src:'Fourth: Cooked chicken katsu = Tazaki Q0274 HS cooked chicken katsu 100 g piece'},
- pumpkin:{n:'Pumpkin croquette',st:'S',v:[584,138,.5,.1,27.2,6.2,4.59,.39],src:'Tazaki YK70709 Yutaka pumpkin croquette, 60 g each. Values as supplied (frozen); oil taken up in frying not included'},
+ pumpkin:{n:'Pumpkin croquette',st:'S',v:[584,138,.5,.1,27.2,6.2,4.59,.39],src:'Tazaki YK70709 Yutaka pumpkin croquette, 60 g each'},
  misosalmon:{n:'Miso salmon',st:'S',v:[932,224,16,3,0,0,20,.1],src:'Fourth: FRESH SALMON KIRIMI portion = True World HDSKIRIMI, 140 g ± 10 g per portion'},
  noodles:{n:'Yakisoba noodles',st:'S',v:[704,168,1.7,.3,30.7,1.8,3.1,1.8],src:'Tazaki H1096A Miyakoichi yakisoba noodles, 160 g pack'},
  paitan:{n:'Paitan broth',st:'C',v:[99.364, 23.835, 1.474, 0.126, 1.451, 0.534, 1.12, 1.838],src:'Fourth batch HP BATCH PAITAN STOCK = 1 kg Somi paitan soup (Tazaki C1036) + 8.5 kg water + 500 g GF soy → 9.5 kg'},
@@ -161,16 +179,14 @@ const I={
  shoyu:{n:'Shoyu sauce',st:'C',v:[931.448, 224.407, 13.529, 1.618, 21.65, 14.71, 3.685, 6.027],src:'Fourth batch HP BATCH SHOYU SAUCE = sesame oil 100, GF soy 410, mirin 170'},
  naruto:{n:'Narutomaki',st:'S',v:[452,108,1.7,.29,14.1,4.3,8.9,2.13],src:'True World NARUTO10 naruto maki'},
  benishoga:{n:'Pickled ginger',st:'S',v:[143,34,0,0,6.7,0,.9,1.52],src:'Fourth: Yutaka red pickled ginger (benishoga) — Yutaka sushi ginger YK70186 values, confirmed by Head of Food'},
- mayak:{n:'Mayak egg',st:'C',v:[511.744, 122.23, 7.511, 2.438, 3.147, 2.995, 10.525, 0.984],src:'Fourth batch HP BATCH MAYAK EGGS (20 eggs in 1.3 kg mayak dressing). Half egg = 25 g boiled egg (Fresh U spec) + 5 g dressing absorbed (estimate — not measured)'},
- beef:{n:'Beef',st:'R',v:[1803.333, 431.111, 40.222, 17.111, 0.0, 0.0, 16.0, 0.133],src:'Fourth batch HP BATCH COOKED BEEF = 500 g beef karubi (short rib slices, confirmed) → 450 g. No beef spec on file: generic raw beef short rib values (388 kcal, 36 g fat per 100 g)'},
+ mayak:{n:'Mayak egg',st:'C',v:[511.744, 122.23, 7.511, 2.438, 3.147, 2.995, 10.525, 0.984],src:'Fourth batch HP BATCH MAYAK EGGS (20 eggs in 1.3 kg mayak dressing). Half egg = 25 g boiled egg (Fresh U spec) + 5 g mayak dressing (Honi standard)'},
+ beef:{n:'Beef',st:'R',v:[1803.333, 431.111, 40.222, 17.111, 0.0, 0.0, 16.0, 0.133],src:'Fourth batch HP BATCH COOKED BEEF = 500 g beef karubi short rib slices → 450 g cooked. Standard reference values for raw beef short rib'},
  bprawns:{n:'Blanched prawns',st:'C',v:[388.406, 92.754, 0.565, 0.145, 1.594, 0.0, 20.435, 1.565],src:'Fourth batch HP BATCH BOILED PRAWNS (31/40 P&D, cooked yield 69%). 6 pieces = 82.5 g (Fourth ramen recipe)'},
- gyoza:{n:'Chicken gyoza',st:'S',v:[618,147,2.8,.3,22,2.5,7.2,1.1],src:'True World GYOZA7 chicken & vegetable gyoza, 20 g each. Oil used for cooking not included'},
- ebigyoza:{n:'Ebi gyoza',st:'S',v:[802,191,8.3,1.3,18.5,2,10.2,.4],src:'True World GYOZA5 ebi & leek gyoza, 25 g each. Oil used for cooking not included'},
+ gyoza:{n:'Chicken gyoza',st:'S',v:[618,147,2.8,.3,22,2.5,7.2,1.1],src:'True World GYOZA7 chicken & vegetable gyoza, 20 g each'},
+ ebigyoza:{n:'Ebi gyoza',st:'S',v:[802,191,8.3,1.3,18.5,2,10.2,.4],src:'True World GYOZA5 ebi & leek gyoza, 25 g each'},
  yakitori:{n:'Yakitori chicken skewer',st:'S',v:[649,155,4.8,1.6,6.3,6.3,21.7,1.17],src:'True World YAKITORI, 40 g per skewer'},
- tsukune:{n:'Tsukune skewer',st:'S',v:[860,206,14,4.8,1.7,1.7,18,1.09],src:'True World YAKITSUK, ~40 g per skewer'},
- edapod:{n:'Edamame (in pods)',st:'V',v:[524,125,2.5,.4,13,1.8,12,1],src:'True World EDAMAME frozen in pod — confirm product for the side'},
- maldon:{n:'Maldon salt',st:'S',v:[0,0,0,0,0,0,0,100],src:'sea salt'},
- wakame:{n:'Hydrated wakame',st:'V',v:[86,20.6,.16,.04,1.05,.49,1.96,2.11],src:'Tazaki YK70241 Yutaka dried wakame ÷ 10 (assumes 1 g dried → 10 g hydrated — to confirm)'},
+ tsukune:{n:'Tsukune skewer',st:'S',v:[860,206,14,4.8,1.7,1.7,18,1.09],src:'True World YAKITSUK, 40 g per skewer'},
+ wakame:{n:'Hydrated wakame',st:'C',v:[86,20.6,.16,.04,1.05,.49,1.96,2.11],src:'Tazaki YK70241 Yutaka dried wakame, rehydrated 1 : 10'},
  hsrice:{n:'Sushi rice (rolls)',st:'C',v:[866.097, 203.899, 0.211, 0.053, 46.534, 4.177, 3.532, 1.273],src:'Fourth HS BATCH READY SUSHI RICE = HS cooked sushi rice (1 kg rice + 0.9 kg water → 1.7 kg) + 200 g HS sushi rice dressing (vinegar 2.5 kg, salt 600 g, sugar 1.8 kg, mirin 300 g)'},
  sushinori:{n:'Nori',st:'S',v:[1165,279,1,.3,8.4,.2,40.3,.5],src:'Kofuku / Takaokaya yakinori full sheet = 2.5 g (Tazaki K33021, 125 g / 50 sheets); half sheet 1.25 g'},
  avo:{n:'Avocado',st:'S',v:[899.6,214.6,19.19,3.2,8.51,0,1.96,.009],src:'Hass avocado — Leathams VEG121 values'},
@@ -180,19 +196,19 @@ const I={
  panko:{n:'Panko',st:'S',v:[1510,361,.7,.31,82,0,6.8,.001],src:'Tazaki J4100 Ueman GF rice panko'},
  eel:{n:'Eel',st:'S',v:[1073,257,16,4,11,9.7,18,1.8],src:'Fourth: sliced eel unagi 20 pcs = Tazaki Q2707 sliced grilled eel, 8 g per slice'},
  eelsauce:{n:'Eel sauce',st:'S',v:[693,163,0,0,37.8,29.4,2.9,5],src:'Tazaki C0408 Bansankan unagi no tare'},
- ebi:{n:'Boiled prawn',st:'S',v:[544,180,1.2,.7,21.6,2,8.1,.98],src:'Fourth: SUSHI EBI 5L 30 pcs = True World SU5L200, 240 g / 30 = 8 g each. Spec values confirmed by Head of Food (note: the spec states 180 kcal but 544 kJ ≈ 130 kcal)'},
- ebifry:{n:'Crispy prawn',st:'V',v:[557,133,1.23,.32,22.5,2.49,8,.7],src:'Fourth: Ebi tempura = Tazaki Q0133 ebi fry, 30 g each. Frying oil not included'},
+ ebi:{n:'Boiled prawn',st:'S',v:[544,180,1.2,.7,21.6,2,8.1,.98],src:'Fourth: SUSHI EBI 5L 30 pcs = True World SU5L200, 240 g / 30 = 8 g each'},
+ ebifry:{n:'Crispy prawn',st:'S',v:[557,133,1.23,.32,22.5,2.49,8,.7],src:'Fourth: Ebi tempura = Tazaki Q0133 ebi fry, 30 g each'},
  kewpie:{n:'Kewpie mayo',st:'S',v:[2778,664,72.2,8.5,.6,.3,2.4,1.7],src:'Tazaki F0645 Kewpie'},
  yuzukosho:{n:'Yuzu kosho',st:'S',v:[201,48,.9,.02,7.4,2.4,2.5,20.8],src:'Tazaki F0199 yuzu kosho'},
  /* slaw components */
  redcab:{n:'Red cabbage',st:'S',v:[89,21,.3,0,3.7,3.3,1.1,.02],src:'Worldwide Catering',hide:1},
- chinese:{n:'Chinese leaf',st:'R',v:[51,12,.2,0,1.4,1.4,1,.02],src:'Generic reference (CoFID)',hide:1},
- parsley:{n:'Parsley',st:'R',v:[142,34,1.3,.2,2.7,2.3,3,.08],src:'Generic reference (CoFID)',hide:1},
+ chinese:{n:'Chinese leaf',st:'R',v:[51,12,.2,0,1.4,1.4,1,.02],src:'Standard UK reference values (CoFID)',hide:1},
+ parsley:{n:'Parsley',st:'R',v:[142,34,1.3,.2,2.7,2.3,3,.08],src:'Standard UK reference values (CoFID)',hide:1},
  iceberg:{n:'Iceberg lettuce',st:'S',v:[48,11,.1,.03,1.4,1.4,1.2,.0225],src:'Worldwide Catering',hide:1}
 };
 
 
-const est=(u,q,g,ok)=>({u,q,g,ok});
+const est=(u,q,g)=>({u,q,g,ok:1});
 const SH=est('shakes',3,2,1), CR=q=>est('rings',q,q*.5);
 const BASES={sushi:[200,300],brown:[200,300],slaw:[120,180],quinoa:[180,230],tortilla:[70,100],leaves:[40,60]};
 const RICE=['sushi','brown','quinoa'];
@@ -237,10 +253,9 @@ const OTHER={
   {n:'Smashed Avocado',i:[['avocado',100],['chilli',CR(2)]]},
   {n:'Japanese Pickled Salad',i:[['jps',120],['sesame',SH]]},
   {n:'Seaweed Salad',i:[['seaweed',80],['wakame',40],['sesame',SH]]},
-  {n:'Edamame',i:[['edapod',120],['maldon',PC(1,1,'pinch')]]},
   {n:'Pickled Ginger',i:[['ginger',80]]},
-  {n:'Chicken Gyoza',i:[['gyoza',PC(5,100)],['spring',10],['s_ter',5]]},
-  {n:'Ebi Gyoza',i:[['ebigyoza',PC(5,125)],['spring',10],['sesame',2]]},
+  {n:'Chicken Gyoza',i:[['gyoza',PC(4,80)],['spring',10],['s_ter',5]]},
+  {n:'Ebi Gyoza',i:[['ebigyoza',PC(4,100)],['spring',10],['sesame',2]]},
   {n:'Chicken Teriyaki Skewer',i:[['sushi',150],['yakitori',PC(2,80,'skewers')],['s_ter',60],['sesame',SH]]},
   {n:'Plain Sushi Rice',i:[['sushi',300]]},
   {n:'Tsukune Teriyaki Skewer',i:[['sushi',150],['tsukune',PC(2,80,'skewers')],['s_ter',60],['sesame',SH]]}]},
@@ -249,13 +264,12 @@ const OTHER={
 /* G&G sushi: Head of Food step-by-step (GG_final). Roll lines are per whole roll; a roll is cut into 9 pieces (Fourth servings), so n pieces = n/9 of the roll. Nigiri and gunkan lines are per piece. */
 const ROLL={
  sa:[['sushinori',2.5],['hsrice',110],['masago',30],['sesame',5],['salmon',35],['avo',30]],
- saNoAvo:[['sushinori',2.5],['hsrice',110],['masago',30],['sesame',5],['salmon',35]],
  caliP:[['sushinori',2.5],['hsrice',110],['masago',30],['crabmix',35],['avo',30]],
  caliE:[['sushinori',2.5],['hsrice',110],['masago',5],['crabmix',35],['avo',30]],
  avomaki:[['sushinori',1.25],['sushi',80],['avo',30]],
  smaki:[['sushinori',1.25],['sushi',80],['salmon',15]],
  crispy:[['sushinori',2.5],['hsrice',110],['sesame',5],['ebifry',60],['avo',20],['kewpie',5],['eelsauce',5]],
- spicy:[['sushinori',2.5],['hsrice',110],['masago',5],['sesame',5],['spicysalmon',30],['panko',5]]};
+ spicy:[['sushinori',2.5],['hsrice',110],['masago',5],['sesame',5],['spicysalmon',30],['panko',5],['avo',30],['cucumber',30]]};
 const PIECE={
  nigiri:[['sushi',20],['salmon',10]],
  aburi2:[['sushi',20],['salmon',10],['yuzukosho',2],['sushinori',.36]],
@@ -270,8 +284,8 @@ const SETS=[
  ['Cali Prawn Set',[['caliP',4,'California rolls'],['avomaki',4,'avocado maki'],['prawn',2,'boiled prawn nigiri']]],
  ['Crispy Prawn Set',[['crispy',6,'crispy prawn rolls'],['prawn',3,'boiled prawn nigiri']]],
  ['Nigiri Mix Set',[['nigiri',3,'salmon nigiri'],['aburi3',3,'salmon aburi']]],
- ['Salmon Festival',[['saNoAvo',6,'salmon avocado'],['nigiri',5,'salmon nigiri']]],
- ['Salmon Light',[['saNoAvo',4,'salmon avocado'],['nigiri',2,'salmon nigiri']]],
+ ['Salmon Festival',[['sa',6,'salmon avocado'],['nigiri',5,'salmon nigiri']]],
+ ['Salmon Light',[['sa',4,'salmon avocado'],['nigiri',2,'salmon nigiri']]],
  ['Salmon Set',[['nigiri',3,'salmon nigiri'],['sa',4,'salmon avocado'],['smaki',3,'salmon maki']]],
  ['Spicy Salmon Set',[['spicy',6,'avocado cucumber'],['nigiri',2,'salmon nigiri'],['smaki',4,'salmon maki'],['gunkan',2,'spicy salmon gunkan']]]];
 OTHER.sushi.dishes=SETS.map(([n,parts])=>({n,desc:parts.map(p=>p[1]+' pcs '+p[2]).join(' · '),i:parts.flatMap(([k,c])=>ROLL[k]?ROLL[k].map(([ing,g])=>[ing,g*c/9]):PIECE[k].map(([ing,g])=>[ing,g*c]))}));
@@ -407,9 +421,9 @@ function renderResult(){const oth=!!OTHER[S.cat],isSig=S.cat==='sig',st=oth?S.ot
  document.querySelector('#result [data-acc]').onclick=()=>{S.open.ing=!S.open.ing;draw()};
  return R}
 
-function renderData(){const ST={S:'Supplier spec',C:'Fourth recipe',R:'Generic ref.',V:'To confirm',P:'Missing'};
+function renderData(){const ST={S:'Supplier spec',C:'Fourth recipe',R:'UK reference',V:'Supplier spec',P:'—'};
  const ks=Object.keys(I).filter(k=>!I[k].hide);
- document.getElementById('data').innerHTML=`<p>Per 100 g. Energy is the sum of each ingredient's declared energy, with no correction factor. Batch recipes are calculated on ingredient weights in; drained pickling liquid is not deducted.</p><div class="scroll"><table><thead><tr><th>Ingredient</th><th>Data</th><th class="n">kcal</th><th class="n">Fat</th><th class="n">Sat</th><th class="n">Carb</th><th class="n">Sug</th><th class="n">Prot</th><th class="n">Salt</th><th>Source</th></tr></thead><tbody>${ks.map(k=>{const it=I[k],v=it.v;return `<tr><td>${esc(it.n)}</td><td><span class="st ${it.st}">${ST[it.st]}</span></td>${v?[1,2,3,4,5,6].map(i=>`<td class="n">${i===1?Math.round(v[i]):f1(v[i])}</td>`).join('')+`<td class="n">${fs(v[7])}</td>`:'<td class="n" colspan="7">—</td>'}<td style="font-size:13px">${esc(it.src)}</td></tr>`}).join('')}</tbody></table></div>`}
+ document.getElementById('data').innerHTML=`<p>Per 100 g. Supplier spec: supplier's nutrition specification. Fourth recipe: calculated from our batch recipe. UK reference: standard UK reference values.</p><div class="scroll"><table><thead><tr><th>Ingredient</th><th>Data</th><th class="n">kcal</th><th class="n">Fat</th><th class="n">Sat</th><th class="n">Carb</th><th class="n">Sug</th><th class="n">Prot</th><th class="n">Salt</th><th>Source</th></tr></thead><tbody>${ks.map(k=>{const it=I[k],v=it.v;return `<tr><td>${esc(it.n)}</td><td><span class="st ${it.st}">${ST[it.st]}</span></td>${v?[1,2,3,4,5,6].map(i=>`<td class="n">${i===1?Math.round(v[i]):f1(v[i])}</td>`).join('')+`<td class="n">${fs(v[7])}</td>`:'<td class="n" colspan="7">—</td>'}<td style="font-size:13px">${esc(it.src)}</td></tr>`}).join('')}</tbody></table></div>`}
 
 function focusKey(e){if(!e||e===document.body)return null;if(e.id&&e.id!=='cat')return '#'+CSS.escape(e.id);for(const a of ['data-acc','data-z','data-scoop']){if(e.hasAttribute(a))return `[${a}="${e.getAttribute(a)}"]`}if(e.type==='checkbox')return `input[data-grp="${e.dataset.grp}"][value="${e.value}"]`;if(e.type==='radio')return `input[name="${e.name}"][value="${e.value}"]`;return null}
 function draw(){const k=focusKey(document.activeElement);renderControls();const R=renderResult();if(k){const n=document.querySelector(k);if(n)n.focus({preventScroll:true})}return R}

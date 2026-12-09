@@ -1,6 +1,6 @@
 # Honi Poke Nutritional Calculator – build specification
 
-Owner: Head of Food, Honi Poke · Data version: 8 December 2026 (reference calculator commit f54105d)
+Owner: Head of Food, Honi Poke · Data version: 9 December 2026
 
 This folder holds everything needed to build the nutritional calculator on the Honi Poke website. The numbers come from our Fourth batch recipes and our suppliers' specifications. **Do not change, re-source or "improve" any value.** If something looks wrong, ask the Head of Food.
 
@@ -9,7 +9,7 @@ This folder holds everything needed to build the nutritional calculator on the H
 | File | What it is |
 |---|---|
 | `honi-nutrition-data.json` | The only data source: ingredients per 100 g, every menu item, portions and rules |
-| `expected-results.json` / `.csv` | 60 test cases with the exact and label values the build must reproduce |
+| `expected-results.json` / `.csv` | 59 test cases with the exact and label values the build must reproduce |
 | `reference/index.html` | The Head of Food reference calculator (working, self-contained). Use it to see the intended behaviour |
 | `Honi Poke Nutritional Calculator - Full Data.xlsx` | Same data for people: batch recipes, sources, dish breakdowns |
 | `BUILD-PROMPT.md` | Brief to give to Claude (or a developer) |
@@ -19,7 +19,7 @@ This folder holds everything needed to build the nutritional calculator on the H
 1. Category selector: **Signature bowls · Build your own · Warm bowls · Ramen · Sides · Sushi sets**.
 2. Controls for the chosen category (below).
 3. Result card: dish name, tiles for **Protein, Fat, Saturates, Carbohydrates, Sugars, Salt, Energy (kcal + kJ)**, then an expandable **Ingredients & portions** table (ingredient, portion, kcal) with a total row.
-4. A per-100 g column, shown only when no ingredient is missing.
+4. A per-100 g column next to the per-portion values.
 5. Footer: "Values per portion, calculated from our recipes and our suppliers' specifications, using standard reference values where no specification is available. Portions are prepared by hand, so values may vary slightly. For allergens, please see our allergen information or ask in store."
 
 ## Calculation
@@ -27,8 +27,8 @@ This folder holds everything needed to build the nutritional calculator on the H
 - Ingredient contribution = grams × value per 100 g ÷ 100, for all 8 nutrients (`meta.nutrient_order`).
 - Dish = sum of contributions. **Energy is the sum of each ingredient's declared kJ and kcal. Do not recalculate energy from macros and do not apply any factor.**
 - If the same ingredient appears twice (e.g. signature topping also added as BYO extra), merge it into one line with the grams added.
-- Ingredients with status `P` are not counted; list them under the result as "Not included yet: … Values shown are lower than the real bowl." Status `V` is counted.
-- Portions: a number is grams. An object `{count, unit, grams}` is shown to customers as "count unit (grams g)", e.g. "3 shakes (2 g)"; always calculate with `grams`.
+- Every ingredient carries a status: `S` supplier specification, `C` calculated from a Fourth batch recipe, `R` standard UK reference values.
+- Portions: a number is grams. An object `{count, unit, grams}` is a Honi standard portion and is shown to customers as "count unit (grams g)", e.g. "3 shakes (2 g)"; always calculate with `grams`.
 
 ## UK label rounding (must match exactly)
 
@@ -67,6 +67,10 @@ This folder holds everything needed to build the nutritional calculator on the H
 3. Works on phones from 320 px wide with no clipped text, and with keyboard and screen readers (labelled controls, `aria-expanded` on expandable sections, result announced politely).
 4. No values are hard-coded in the page: everything comes from `honi-nutrition-data.json`, so a data update needs no code change.
 
-## Open points (values may change; build so they only need a data update)
+## Decisions confirmed by the Head of Food (9 December 2026)
 
-Rice dressing (old + new) · paitan 450 or 500 g · gyoza 4 or 5 · Avocado & Mango sauce · roll names vs ingredients (Festival, Light, Spicy) · rolls in 9 pieces · gunkan 30 g · maki nori · Cali Eel nigiri rice · ebi supplier sheet. Details in the Excel, tab **To confirm**.
+Rice bowls carry both rice dressings (READY rice + 25 g new dressing) · paitan 450 g · gyoza 4 pieces · Avocado & Mango with sesame soy · salmon avocado rolls with 30 g avocado; spicy salmon rolls with 30 g avocado and 30 g cucumber · rolls cut into 9 pieces · gunkan 20 g rice + 30 g spicy salmon · maki half nori sheet and 80 g rice; eel nigiri 20 g rice · edamame in pods removed from the menu · products as named in each ingredient's source · count-based portions are Honi standard portions. Full list in the Excel, tab **Decisions**.
+
+## Where the data comes from and how it was checked
+
+Recipes, batch weights and yields come from Fourth. Nutrition values come from supplier specifications matched by product code; ingredients without a supplier nutrition specification use standard UK reference values. Every batch was recalculated from its weights and yield, every dish was calculated independently in the reference calculator, the Excel workbook and a separate rebuild from `honi-nutrition-data.json` with identical results, results were compared with published figures from similar UK brands, and everything was approved by the Head of Food.
